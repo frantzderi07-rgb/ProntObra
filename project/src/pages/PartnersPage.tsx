@@ -1,130 +1,60 @@
-import { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
-  ArrowRight,
-  BadgePercent,
-  Building2,
   Check,
-  Handshake,
-  PackageCheck,
-  Quote,
-  Star,
-  Store,
-  Truck,
+  Sparkles,
+  ShieldCheck,
+  Award,
+  Building2,
   Wrench,
+  Store,
+  ArrowRight,
+  Star,
 } from 'lucide-react';
-import PartnerRequestModal from '@/components/PartnerRequestModal';
-import PageHero from '@/components/PageHero';
+import PartnerRequestModal from '../components/PartnerRequestModal';
 
-const FALLBACK_IMAGE =
-  'https://unsplash.com';
-
-const handleImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
-  event.currentTarget.onerror = null;
-  event.currentTarget.src = FALLBACK_IMAGE;
-};
-
-const categories = [
-  {
-    title: 'Lojas de materiais',
-    detail: 'Apresente materiais, soluções e condições para profissionais e clientes.',
-    icon: Store,
-    image: 'https://unsplash.com',
-  },
-  {
-    title: 'Locadoras de equipamentos',
-    detail: 'Divulgue andaimes, betoneiras, ferramentas e equipamentos para cada etapa.',
-    icon: Wrench,
-    image: 'https://unsplash.com',
-  },
-  {
-    title: 'Construtoras e imobiliárias',
-    detail: 'Destaque projetos, imóveis para venda ou locação e novas oportunidades.',
-    icon: Truck,
-    image: 'https://unsplash.com',
-  },
-];
+interface PlanTier {
+  name: string;
+  subtitle: string;
+  badge: string;
+  featured: boolean;
+  originalPriceAnnual?: string;
+  priceAnnual: string;
+  originalPriceMonthly?: string;
+  priceMonthly: string;
+  billingNoteAnnual: string;
+  billingNoteMonthly: string;
+  ctaLabel: string;
+  benefits: string[];
+}
 
 const partnerSlides = [
   {
-    category: 'Lojas de materiais',
-    badge: '🏪 Lojas de Materiais',
-    caption: 'Divulgue seu estoque, ofertas e catálogos para quem está construindo.',
-    image: 'https://unsplash.com',
-    fallback: FALLBACK_IMAGE,
-    alt: 'Estoque de loja de materiais para construção',
+    title: 'Lojas de materiais',
+    description: 'Conecte sua loja a profissionais e clientes que estão comprando agora na sua região.',
+    icon: Store,
   },
   {
-    category: 'Locadoras de equipamentos',
-    badge: '🚜 Locadoras de Equipamentos',
-    caption: 'Aumente a locação de máquinas, andaimes e ferramentas na sua região.',
-    image: 'https://unsplash.com',
-    fallback: FALLBACK_IMAGE,
-    alt: 'Equipamentos disponíveis para locação em uma obra',
+    title: 'Locadoras de equipamentos',
+    description: 'Aumente o giro de betoneiras, andaimes e ferramentas para obras em andamento.',
+    icon: Wrench,
   },
   {
-    category: 'Construtoras e imobiliárias',
-    badge: '🏢 Construtoras e Imobiliárias',
-    caption: 'Conecte seus empreendimentos e obras a profissionais qualificados.',
-    image: 'https://unsplash.com',
-    fallback: FALLBACK_IMAGE,
-    alt: 'Empreendimento imobiliário em construção',
-  },
-];
-
-const brandBenefits = [
-  {
-    title: 'Mais visibilidade',
-    detail: 'Apresente sua marca a quem planeja, executa e transforma obras.',
-    image: 'https://unsplash.com',
+    title: 'Construtoras e imobiliárias',
+    description: 'Fortaleça sua marca institucional e encontre mão de obra qualificada.',
     icon: Building2,
   },
-  {
-    title: 'Conexões relevantes',
-    detail: 'Aproxime seus produtos e serviços dos profissionais da construção.',
-    image: 'https://unsplash.com',
-    icon: Handshake,
-  },
-  {
-    title: 'Ofertas para a comunidade',
-    detail: 'Compartilhe novidades, condições e benefícios com clientes e equipes.',
-    image: 'https://unsplash.com',
-    icon: BadgePercent,
-  },
 ];
 
-const catalogItems = [
-  {
-    title: 'Catálogo de materiais',
-    detail: 'Apresente produtos e soluções para diferentes etapas da obra.',
-    icon: PackageCheck,
-    image: 'https://unsplash.com',
-  },
-  {
-    title: 'Ofertas da semana',
-    detail: 'Destaque condições especiais e novidades para a comunidade.',
-    icon: BadgePercent,
-    image: 'https://unsplash.com',
-  },
-  {
-    title: 'Locação de máquinas e equipamentos',
-    detail: 'Divulgue equipamentos disponíveis para cada tipo de serviço.',
-    icon: Wrench,
-    image: 'https://unsplash.com',
-  },
-];
-
-const sponsorshipTiers = [
+const sponsorshipTiers: PlanTier[] = [
   {
     name: 'Bronze',
-    subtitle: 'Ideal para começar sua presença digital na ProntObra.',
+    subtitle: 'Ideal para começar a divulgar sua marca na plataforma',
     badge: '',
     featured: false,
-    originalPriceAnnual: null,
     priceAnnual: 'R$ 0',
-    originalPriceMonthly: null,
     priceMonthly: 'R$ 0',
-    billingNoteAnnual: 'Grátis / Básico para sempre',
-    billingNoteMonthly: 'Grátis / Básico para sempre',
+    billingNoteAnnual: 'Grátis para sempre (Plano Básico)',
+    billingNoteMonthly: 'Grátis para sempre (Plano Básico)',
     ctaLabel: 'Começar Grátis',
     benefits: [
       'Presença fixa na Vitrine de Parceiros',
@@ -138,7 +68,7 @@ const sponsorshipTiers = [
   },
   {
     name: 'Ouro',
-    subtitle: 'Visibilidade máxima e prioridade total na plataforma.',
+    subtitle: 'Visibilidade máxima e prioridade total na plataforma',
     badge: 'Máximo Destaque',
     featured: true,
     originalPriceAnnual: 'De R$ 89,90',
@@ -163,7 +93,7 @@ const sponsorshipTiers = [
   },
   {
     name: 'Prata',
-    subtitle: 'Para lojas e serviços que querem crescer na região.',
+    subtitle: 'Para lojas e serviços que querem crescer na sua região',
     badge: '',
     featured: false,
     originalPriceAnnual: 'De R$ 49,90',
@@ -190,32 +120,25 @@ const sponsorshipTiers = [
 
 const testimonials = [
   {
-    name: 'Carlos Eduardo Mendes',
-    role: 'Diretor • Casa & Obra Materiais',
-    segment: 'Loja de Materiais',
-    avatar: 'https://unsplash.com',
+    name: 'Carlos Eduardo',
+    role: 'Diretor • Casa & Construção Central',
     quote:
-      'Desde que entramos na Cota Ouro, recebemos pedidos de orçamento direto no WhatsApp todos os dias de mestres de obras da nossa região.',
+      'Com a Cota Ouro, nossa loja passou a receber pedidos de orçamento direto no WhatsApp todos os dias. O retorno superou o investimento logo na primeira semana.',
   },
   {
-    name: 'Fernanda Vasconcelos',
-    role: 'Engenheira Civil • FV Projetos & Obras',
-    segment: 'Engenharia Civil',
-    avatar: 'https://unsplash.com',
+    name: 'Fernanda Alves',
+    role: 'Gerente Comercial • LocaObra Equipamentos',
     quote:
-      'A plataforma facilitou muito nossa cotação de fornecedores locais e aumentou nossa visibilidade para novos clientes residenciais.',
+      'Com a Cota Prata conseguimos girar nosso estoque de betoneiras e andaimes com muito mais rapidez. A visibilidade regional funciona de verdade.',
   },
   {
-    name: 'Roberto Nascimento',
-    role: 'Sócio • RN Locações & Andaimes',
-    segment: 'Locadora de Equipamentos',
-    avatar: 'https://unsplash.com',
+    name: 'Roberto Mendes',
+    role: 'Engenheiro Civil • RM Engenharia',
     quote:
-      'Com a Cota Prata conseguimos girar nosso estoque de betoneiras e andaimes muito mais rápido. O retorno veio já nas primeiras semanas.',
+      'Ter o selo de parceiro verificado na ProntObra passa muita credibilidade para quem está começando uma obra e busca fornecedores sérios.',
   },
 ];
-
-export default function PartnersPage() {
+  export default function PartnersPage() {
   const [request, setRequest] = useState<{ category: string; tier: string } | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const [billingCycle, setBillingCycle] = useState<'annual' | 'monthly'>('annual');
@@ -230,38 +153,230 @@ export default function PartnersPage() {
   }, [activeSlide]);
 
   return (
-    <div className="min-h-screen animate-fade-in bg-[#F8F9FA]">
-      <style>{`
-        @keyframes partnerKenBurns {
-          from { transform: scale(1); }
-          to { transform: scale(1.12); }
-        }
-        .partner-carousel-kenburns {
-          animation: partnerKenBurns 3.5s ease-out both;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .partner-carousel-kenburns { animation: none; }
-        }
-      `}</style>
+    <div className="min-h-screen animate-fade-in bg-[#F8F9FA] text-slate-900">
+      <section className="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-xs font-semibold text-orange-700">
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Oferta Especial de Lançamento — Condições exclusivas para parceiros fundadores</span>
+          </div>
 
-      {/* HERO COM CARROSSEL */}
-      <PageHero
-        pageLabel="Parceiros"
-        eyebrow="Programa de Parcerias"
-        icon={Handshake}
-        title="Sua marca ao lado de quem constrói."
-        description="Aproxime sua marca de profissionais, clientes e empresas que movimentam a construção civil em todo o Brasil."
-        actions={
-          <button
-            type="button"
-            onClick={() => document.getElementById('cotas')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D95D24] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#C24E1B]"
-          >
-            Ver planos de lançamento <ArrowRight size={17} />
-          </button>
-        }
-        visual={
-          <div className="relative h-[300px] w-full bg-navy-900 sm:h-[390px]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            Uma parceria no tamanho da sua marca.
+          </h1>
+
+          <p className="mt-4 text-base text-slate-600 sm:text-lg">
+            Escolha a cota ideal para destacar sua loja ou serviço na ProntObra e garanta valores promocionais.
+          </p>
+
+          <div className="mt-8 inline-flex items-center rounded-full border border-slate-200 bg-white p-1 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setBillingCycle('monthly')}
+              className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+                billingCycle === 'monthly'
+                  ? 'bg-slate-900 text-white shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Mensal
+            </button>
+            <button
+              type="button"
+              onClick={() => setBillingCycle('annual')}
+              className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition ${
+                billingCycle === 'annual'
+                  ? 'bg-orange-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <span>Anual</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                  billingCycle === 'annual'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-emerald-100 text-emerald-700'
+                }`}
+              >
+                Economize até 55%
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-3 lg:items-stretch">
+          {sponsorshipTiers.map((tier) => {
+            const originalPrice =
+              billingCycle === 'annual' ? tier.originalPriceAnnual : tier.originalPriceMonthly;
+            const currentPrice = billingCycle === 'annual' ? tier.priceAnnual : tier.priceMonthly;
+            const billingNote =
+              billingCycle === 'annual' ? tier.billingNoteAnnual : tier.billingNoteMonthly;
+
+            return (
+              <article
+                key={tier.name}
+                className={`relative flex flex-col justify-between rounded-2xl bg-white p-8 transition-all duration-200 ${
+                  tier.featured
+                    ? 'border-2 border-orange-500 shadow-xl lg:-translate-y-2'
+                    : 'border border-slate-200 shadow-sm hover:shadow-md'
+                }`}
+              >
+                {tier.badge && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-600 px-4 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
+                      <Award className="h-3.5 w-3.5" />
+                      {tier.badge}
+                    </span>
+                  </div>
+                )}
+
+                <div>
+                  <div className="text-center">
+                    <h2 className="text-2xl font-bold text-slate-900">Cota {tier.name}</h2>
+                    <p className="mt-2 min-h-[40px] text-sm text-slate-500">{tier.subtitle}</p>
+                  </div>
+
+                  <div className="mt-6 border-y border-slate-100 py-6 text-center">
+                    {originalPrice ? (
+                      <p className="text-xs font-medium text-slate-400 line-through">{originalPrice}</p>
+                    ) : (
+                      <p className="text-xs font-medium text-transparent select-none">—</p>
+                    )}
+                    <div className="mt-1 flex items-baseline justify-center gap-1">
+                      <span className="text-4xl font-extrabold tracking-tight text-slate-900">
+                        {currentPrice}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">{billingNote}</p>
+                  </div>
+
+                  <ul className="mt-6 space-y-3.5 text-sm text-slate-700">
+                    {tier.benefits.map((benefit) => (
+                      <li key={benefit} className="flex items-start gap-3">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                        </span>
+                        <span className="leading-snug">{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => openRequest('', tier.name)}
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold transition ${
+                      tier.featured
+                        ? 'bg-orange-600 text-white shadow-md hover:bg-orange-700'
+                        : 'border-2 border-orange-600 bg-white text-orange-600 hover:bg-orange-50'
+                    }`}
+                  >
+                    <span>{tier.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+      <section className="border-t border-slate-200/80 bg-white py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+              Para quem é a ProntObra
+            </span>
+            <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
+              Segmentos que mais crescem na plataforma
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {partnerSlides.map((slide, index) => {
-              const isActive = activeSlide === index;
+              const IconComponent = slide.icon;
+              const isHighlighted = index === activeSlide;
+
               return (
+                <div
+                  key={slide.title}
+                  className={`rounded-2xl border p-6 transition-all ${
+                    isHighlighted
+                      ? 'border-orange-300 bg-orange-50/40 shadow-sm'
+                      : 'border-slate-200 bg-white'
+                  }`}
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+                    <IconComponent className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 text-lg font-bold text-slate-900">{slide.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{slide.description}</p>
+                  <button
+                    type="button"
+                    onClick={() => openRequest(slide.title, '')}
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 hover:text-orange-700"
+                  >
+                    <span>Quero divulgar neste segmento</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-200/80 bg-[#F8F9FA] py-20 pb-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700">
+              <ShieldCheck className="h-4 w-4" />
+              <span>Prova Social</span>
+            </div>
+            <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
+              Depoimentos de quem já é parceiro ProntObra
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Veja como empresas e profissionais estão gerando negócios todos os dias.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {testimonials.map((item) => (
+              <div
+                key={item.name}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center gap-1 text-amber-400">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-600">“{item.quote}”</p>
+                </div>
+                <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white">
+                    {item.name.charAt(0)}
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">{item.name}</p>
+                    <p className="text-xs text-slate-500">{item.role}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {request && (
+        <PartnerRequestModal
+          initialCategory={request.category}
+          initialTier={request.tier}
+          onClose={() => setRequest(null)}
+        />
+      )}
+    </div>
+  );
+}
