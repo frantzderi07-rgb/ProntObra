@@ -68,7 +68,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-7 border-t border-white/10 pt-5 text-center text-xs text-white/50">
-          © 2026 <span translate="no" className="notranslate">ProntObra</span> — Todos os direitos reservados <span className="mx-1 hidden sm:inline">|</span><br className="sm:hidden" /> Gestão: Frantz Derifond
+          © 2026 <span translate="no" className="notranslate">ProntObra</span> — Todos os direitos reservados <span className="mx-1 hidden sm:inline">|</span><br className="sm:hidden" /> Gestão: 2026 ProntObra- Todos os direitos reservados.Proibida a reprodução sem autorização.
         </div>
       </div>
     </footer>
