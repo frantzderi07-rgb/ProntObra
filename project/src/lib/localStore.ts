@@ -1,11 +1,11 @@
 import type { Job, PortfolioPhoto, Profile, ProfessionalWithStats } from './types';
 
-const PROFILE_KEY = 'prontobra:profiles';
-const JOB_KEY = 'prontobra:jobs';
-const ACCOUNT_KEY = 'prontobra:accounts';
-const ACTIVE_USER_KEY = 'prontobra:active-user';
-const REACTION_KEY = 'prontobra:reactions';
-const PROFILE_EXTRA_KEY = 'prontobra:profile-extras';
+const PROFILE_KEY = 'OneClickObra:profiles';
+const JOB_KEY = 'OneClickObra:jobs';
+const ACCOUNT_KEY = 'OneClickObra:accounts';
+const ACTIVE_USER_KEY = 'OneClickObra:active-user';
+const REACTION_KEY = 'OneClickObra:reactions';
+const PROFILE_EXTRA_KEY = 'OneClickObra:profile-extras';
 
 export interface LocalUser {
   id: string;
@@ -27,11 +27,11 @@ function read<T>(key: string, fallback: T): T {
 
 function write<T>(key: string, value: T) {
   localStorage.setItem(key, JSON.stringify(value));
-  window.dispatchEvent(new CustomEvent('prontobra:data-changed'));
+  window.dispatchEvent(new CustomEvent('OneClickObra:data-changed'));
 }
 
 export function notifyDataChanged() {
-  window.dispatchEvent(new CustomEvent('prontobra:data-changed'));
+  window.dispatchEvent(new CustomEvent('OneClickObra:data-changed'));
 }
 
 async function legacyHashPassword(password: string): Promise<string> {

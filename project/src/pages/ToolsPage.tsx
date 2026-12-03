@@ -13,7 +13,7 @@ const formatCurrency = (value: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 
 const stages = ['Fundação', 'Alvenaria', 'Elétrica / Hidráulica', 'Acabamento'];
-const diaryStorageKey = 'prontobra:diario-obras';
+const diaryStorageKey = 'OneClickObra:diario-obras';
 
 const tabs: { id: ToolTab; label: string; icon: typeof Calculator }[] = [
   { id: 'budget', label: 'Gerador de Orçamento', icon: ClipboardList },
@@ -132,7 +132,7 @@ export default function ToolsPage() {
     setError('');
     setSuccessMsg('');
     const summary = [
-      `*ORÇAMENTO PRONTOBRA*`,
+      `*ORÇAMENTO OneClickObra*`,
       budgetTitle && `Serviço: ${budgetTitle}`,
       client && `Cliente: ${client}`,
       ...lines
@@ -282,7 +282,7 @@ export default function ToolsPage() {
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                 <div>
                   <p className="text-sm font-bold uppercase tracking-wider text-orange-600">
-                    ProntObra · orçamento
+                    OneClickObra · orçamento
                   </p>
                   <h2 className="mt-1 font-display text-2xl font-bold text-navy-900">
                     Gerador de Orçamento Profissional

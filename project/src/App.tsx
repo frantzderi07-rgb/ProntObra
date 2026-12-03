@@ -42,10 +42,10 @@ function AppContent() {
       }
     };
     void loadInitialData();
-    window.addEventListener('prontobra:data-changed', loadInitialData);
+    window.addEventListener('OneClickObra:data-changed', loadInitialData);
     window.addEventListener('storage', loadInitialData);
     return () => {
-      window.removeEventListener('prontobra:data-changed', loadInitialData);
+      window.removeEventListener('OneClickObra:data-changed', loadInitialData);
       window.removeEventListener('storage', loadInitialData);
     };
   }, []);

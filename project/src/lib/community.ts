@@ -1,6 +1,6 @@
 import type { CommunityMediaType } from './types';
 
-const STORAGE_KEY = 'prontobra:community-posts';
+const STORAGE_KEY = 'OneClickObra:community-posts';
 
 export interface CommunityComment {
   id: string;
@@ -78,7 +78,7 @@ function readPosts(): CommunityPost[] {
 function writePosts(posts: CommunityPost[]) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-    window.dispatchEvent(new CustomEvent('prontobra:community-changed'));
+    window.dispatchEvent(new CustomEvent('OneClickObra:community-changed'));
   } catch (error) {
     console.error('Não foi possível salvar o feed neste dispositivo:', error);
     throw new Error('Não foi possível salvar no armazenamento local. Verifique o espaço disponível no navegador.');

@@ -1,4 +1,4 @@
-project_id = "prontobra"
+project_id = "OneClickObra"
 
 [functions.whatsapp-ai]
 verify_jwt = false

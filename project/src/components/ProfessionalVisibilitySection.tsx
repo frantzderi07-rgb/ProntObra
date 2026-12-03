@@ -111,7 +111,7 @@ function ProfessionalPlansModal({
   const [error, setError] = useState('');
   const whatsappNumber = (import.meta.env.VITE_WHATSAPP_PARTNERS_NUMBER || import.meta.env.VITE_WHATSAPP_ASSISTANT_NUMBER || '5567996936753').replace(/\D/g, '');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    `Olá! Solicitei o Destaque VIP na ProntObra.\nNome: ${request.fullName}\nEspecialidade: ${request.specialty}`,
+    `Olá! Solicitei o Destaque VIP na OneClickObra.\nNome: ${request.fullName}\nEspecialidade: ${request.specialty}`,
   )}`;
   const update = (key: keyof ProfessionalRequest, value: string) => setRequest((current) => ({ ...current, [key]: value }));
   const submit = (event: React.FormEvent) => {

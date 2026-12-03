@@ -1,14 +1,14 @@
--- ProntObra: schema consolidado para um projeto Supabase novo.
+-- OneClickObra: schema consolidado para um projeto Supabase novo.
 -- Execute uma vez no SQL Editor ou com psql. Migrações ordenadas pelo timestamp do nome.
 -- Perfis novos ficam pendentes (is_approved=false); um administrador deve aprová-los após revisão.
 BEGIN;
 
--- >>> 20261114185512_prontobra_initial_schema.sql
+-- >>> 20261114185512_OneClickObra_initial_schema.sql
 /*
-# ProntObra — Schema Inicial
+# OneClickObra — Schema Inicial
 
 ## Visão Geral
-Cria o banco de dados da plataforma ProntObra, que conecta profissionais da
+Cria o banco de dados da plataforma OneClickObra, que conecta profissionais da
 construção civil com clientes e empresas na região de Andradina (SP) e cidades
 vizinhas (incluindo Três Lagoas e Brasilândia no MS).
 
@@ -385,7 +385,7 @@ BEGIN
   VALUES (
     NEW.id,
     profile_type,
-    COALESCE(NULLIF(NEW.raw_user_meta_data ->> 'full_name', ''), 'Usuário ProntObra'),
+    COALESCE(NULLIF(NEW.raw_user_meta_data ->> 'full_name', ''), 'Usuário OneClickObra'),
     NEW.email,
     NULLIF(NEW.raw_user_meta_data ->> 'phone', ''),
     NULLIF(NEW.raw_user_meta_data ->> 'specialty', ''),
@@ -406,8 +406,8 @@ BEGIN
 END;
 $$;
 
-DROP TRIGGER IF EXISTS on_auth_user_created_prontobra_profile ON auth.users;
-CREATE TRIGGER on_auth_user_created_prontobra_profile
+DROP TRIGGER IF EXISTS on_auth_user_created_OneClickObra_profile ON auth.users;
+CREATE TRIGGER on_auth_user_created_OneClickObra_profile
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.create_profile_for_auth_user();
 
@@ -757,7 +757,7 @@ INSERT INTO public.cupons (slug, discount, title, partner, detail)
 VALUES
   ('cimento-argamassa', '10% OFF', 'Cimento e argamassa', 'Lojas de materiais parceiros', 'Desconto sujeito à disponibilidade e às condições da loja.'),
   ('locacao-betoneira', '15% OFF', 'Locação de betoneiras', 'Locadoras parceiras', 'Consulte prazos, região de atendimento e disponibilidade.'),
-  ('ferramentas-obra', 'Condição especial', 'Ferramentas para sua obra', 'Parceiros ProntObra', 'Apresente seu código ao parceiro para consultar a oferta vigente.')
+  ('ferramentas-obra', 'Condição especial', 'Ferramentas para sua obra', 'Parceiros OneClickObra', 'Apresente seu código ao parceiro para consultar a oferta vigente.')
 ON CONFLICT (slug) DO NOTHING;
 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;

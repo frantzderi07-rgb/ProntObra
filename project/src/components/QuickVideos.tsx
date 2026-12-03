@@ -3,7 +3,7 @@ import { ArrowRight, Play, X } from 'lucide-react';
 
 const videos = [
   {
-    title: 'Como funciona o ProntObra',
+    title: 'Como funciona o OneClickObra',
     description: 'Uma apresentação rápida de como encontrar profissionais e oportunidades.',
     storyboard: true,
     thumbnail: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=960&q=80',
@@ -37,7 +37,7 @@ export default function QuickVideos() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-orange-600">ProntObra em ação</p>
+              <p className="text-sm font-bold uppercase tracking-wider text-orange-600">OneClickObra em ação</p>
               <h2 className="mt-2 section-title">Vídeos rápidos & reels da obra</h2>
               <p className="mt-2 text-sm text-gray-600">Conheça a plataforma, veja ideias de transformação e aprenda uma dica prática.</p>
             </div>

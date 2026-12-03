@@ -86,7 +86,7 @@ export const RecommendedTools: React.FC = () => {
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 bg-orange-500/20 border border-orange-500/40 text-orange-300 text-xs font-bold uppercase px-3 py-1 rounded-full">
             <ShieldCheck className="w-4 h-4" />
-            Parceiros Oficiais ProntObra
+            Parceiros Oficiais OneClickObra
           </div>
           <h3 className="text-2xl md:text-3xl font-bold leading-tight">
             Equipamentos com cupons exclusivos para sua obra
@@ -258,7 +258,7 @@ export const ServicePriceReference: React.FC = () => {
 
   // Voye kalkil la dirèkteman sou WhatsApp (1 klik)
   const handleSendWhatsApp = () => {
-    const text = `Olá! Fiz uma simulação na *ProntObra*:%0A%0A🛠️ *Serviço:* ${selectedService.service}%0A📐 *Quantidade:* ${quantity} ${selectedService.unit}%0A💰 *Estimativa de Mão de Obra:* R$ ${estimatedMin.toLocaleString('pt-BR')} a R$ ${estimatedMax.toLocaleString('pt-BR')}%0A%0AGostaria de solicitar um orçamento!`;
+    const text = `Olá! Fiz uma simulação na *OneClickObra*:%0A%0A🛠️ *Serviço:* ${selectedService.service}%0A📐 *Quantidade:* ${quantity} ${selectedService.unit}%0A💰 *Estimativa de Mão de Obra:* R$ ${estimatedMin.toLocaleString('pt-BR')} a R$ ${estimatedMax.toLocaleString('pt-BR')}%0A%0AGostaria de solicitar um orçamento!`;
     window.open(`https://wa.me{text}`, '_blank');
   };
 
@@ -272,7 +272,7 @@ export const ServicePriceReference: React.FC = () => {
           </div>
           <div>
             <h4 className="font-bold text-emerald-950 text-sm sm:text-base">
-              Economia Inteligente ProntObra
+              Economia Inteligente OneClickObra
             </h4>
             <p className="text-xs sm:text-sm text-emerald-800 mt-0.5">
               Planejando sua etapa aqui, você evita desperdícios e economiza em média{' '}

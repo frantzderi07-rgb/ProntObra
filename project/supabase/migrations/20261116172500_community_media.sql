@@ -8,8 +8,8 @@ ON CONFLICT (id) DO UPDATE SET
   file_size_limit = EXCLUDED.file_size_limit,
   allowed_mime_types = EXCLUDED.allowed_mime_types;
 
-DROP POLICY IF EXISTS "Public can view ProntObra avatars" ON storage.objects;
-CREATE POLICY "Public can view ProntObra avatars"
+DROP POLICY IF EXISTS "Public can view OneClickObra avatars" ON storage.objects;
+CREATE POLICY "Public can view OneClickObra avatars"
   ON storage.objects FOR SELECT TO public USING (bucket_id = 'avatars');
 
 DROP POLICY IF EXISTS "Users can upload their own avatars" ON storage.objects;
@@ -112,7 +112,7 @@ BEGIN
   VALUES (
     NEW.id,
     profile_type,
-    COALESCE(NULLIF(NEW.raw_user_meta_data ->> 'full_name', ''), 'Usuário ProntObra'),
+    COALESCE(NULLIF(NEW.raw_user_meta_data ->> 'full_name', ''), 'Usuário OneClickObra'),
     NEW.email,
     NULLIF(NEW.raw_user_meta_data ->> 'phone', ''),
     NULLIF(NEW.raw_user_meta_data ->> 'specialty', ''),
@@ -133,8 +133,8 @@ BEGIN
 END;
 $$;
 
-DROP TRIGGER IF EXISTS on_auth_user_created_prontobra_profile ON auth.users;
-CREATE TRIGGER on_auth_user_created_prontobra_profile
+DROP TRIGGER IF EXISTS on_auth_user_created_OneClickObra_profile ON auth.users;
+CREATE TRIGGER on_auth_user_created_OneClickObra_profile
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.create_profile_for_auth_user();
 

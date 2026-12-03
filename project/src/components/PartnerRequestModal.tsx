@@ -59,7 +59,7 @@ export default function PartnerRequestModal({
   const [error, setError] = useState('');
   const partnerNumber = (import.meta.env.VITE_WHATSAPP_PARTNERS_NUMBER || whatsappAssistantNumber).replace(/\D/g, '');
   const whatsappUrl = partnerNumber ? `https://wa.me/${partnerNumber}?text=${encodeURIComponent(
-    `Olá! Acabei de enviar uma solicitação de parceria ProntObra.\nEmpresa: ${organization}\nCota: ${tier || 'A definir'}\nResponsável: ${name}`,
+    `Olá! Acabei de enviar uma solicitação de parceria OneClickObra.\nEmpresa: ${organization}\nCota: ${tier || 'A definir'}\nResponsável: ${name}`,
   )}` : '';
 
   const submit = async (event: React.FormEvent) => {

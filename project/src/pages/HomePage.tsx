@@ -110,7 +110,7 @@ export default function HomePage({ professionals = [] }: { professionals?: Profe
           <div className="motion-safe:animate-slide-up">
             <p className="text-sm font-bold uppercase tracking-wider text-orange-700">Uma plataforma para construir junto</p>
             <h2 className="mt-2 font-display text-3xl font-bold text-navy-900 sm:text-4xl">Da primeira busca à entrega da obra.</h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">A ProntObra aproxima quem precisa construir de profissionais, empresas e parceiros. Descubra perfis, conheça oportunidades e organize os próximos passos com recursos feitos para o dia a dia da construção.</p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">A OneClickObra aproxima quem precisa construir de profissionais, empresas e parceiros. Descubra perfis, conheça oportunidades e organize os próximos passos com recursos feitos para o dia a dia da construção.</p>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               <span className="rounded-xl border border-orange-100 bg-white px-4 py-3 text-sm font-semibold text-navy-800"><span className="block text-orange-600">01</span>Encontre</span>
               <span className="rounded-xl border border-orange-100 bg-white px-4 py-3 text-sm font-semibold text-navy-800"><span className="block text-orange-600">02</span>Conecte</span>

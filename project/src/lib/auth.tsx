@@ -78,7 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const referralId = new URLSearchParams(window.location.search).get('ref');
     if (referralId && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(referralId)) {
-      window.sessionStorage.setItem('prontobra:referrer-user-id', referralId);
+      window.sessionStorage.setItem('OneClickObra:referrer-user-id', referralId);
     }
 
     if (isSupabaseConfigured && getActiveLocalUser()) {
@@ -118,11 +118,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const localUser = getActiveLocalUser();
       if (localUser) void fetchProfile(localUser.id);
     };
-    window.addEventListener('prontobra:data-changed', syncLocalProfile);
+    window.addEventListener('OneClickObra:data-changed', syncLocalProfile);
     window.addEventListener('storage', syncLocalProfile);
     return () => {
       subscription?.unsubscribe();
-      window.removeEventListener('prontobra:data-changed', syncLocalProfile);
+      window.removeEventListener('OneClickObra:data-changed', syncLocalProfile);
       window.removeEventListener('storage', syncLocalProfile);
     };
   }, []);
@@ -167,7 +167,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               bio: profileData.bio,
               is_available: profileData.is_available,
               company_cnpj: profileData.company_cnpj,
-              referrer_user_id: window.sessionStorage.getItem('prontobra:referrer-user-id'),
+              referrer_user_id: window.sessionStorage.getItem('OneClickObra:referrer-user-id'),
             },
           },
         });

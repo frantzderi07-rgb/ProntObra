@@ -178,7 +178,7 @@ export default function LearnPage() {
               <h2 className="section-title">Cursos e capacitações</h2>
             </div>
             <span className="text-xs text-slate-500">
-              Capacitações gratuitas ProntObra e formações certificadas parceiras
+              Capacitações gratuitas OneClickObra e formações certificadas parceiras
             </span>
           </div>
 

@@ -353,7 +353,7 @@ export default function DashboardPage() {
       const objectUrl = URL.createObjectURL(await response.blob());
       const link = document.createElement('a');
       link.href = objectUrl;
-      link.download = `prontobra-${profile.id}-qr.png`;
+      link.download = `OneClickObra-${profile.id}-qr.png`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -365,7 +365,7 @@ export default function DashboardPage() {
   };
 
   const shareProfileOnWhatsApp = () => {
-    const text = `Conheça meu perfil na ProntObra: ${profile.full_name} — ${publicProfileUrl}`;
+    const text = `Conheça meu perfil na OneClickObra: ${profile.full_name} — ${publicProfileUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -524,14 +524,14 @@ export default function DashboardPage() {
                   <div className="flex items-center gap-3 bg-gradient-to-r from-navy-950 to-navy-800 p-5 text-white">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500"><BadgeCheck size={24} /></span>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-orange-200">Selo oficial ProntObra</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-orange-200">Selo oficial OneClickObra</p>
                       <h2 className="font-display text-lg font-bold">{sealLabel}</h2>
                     </div>
                   </div>
                   <div className="grid gap-5 p-5 sm:grid-cols-[1fr_auto] sm:items-center">
                     <div>
                       <p className="font-display text-xl font-bold text-navy-900">{profile.full_name}</p>
-                      <p className="mt-1 text-sm text-slate-600">{isProfessional ? `${profile.specialty || 'Profissional'} · ${profile.city}/${profile.state}` : isCompany ? `Empresa · ${profile.city}/${profile.state}` : 'Comunidade ProntObra'}</p>
+                      <p className="mt-1 text-sm text-slate-600">{isProfessional ? `${profile.specialty || 'Profissional'} · ${profile.city}/${profile.state}` : isCompany ? `Empresa · ${profile.city}/${profile.state}` : 'Comunidade OneClickObra'}</p>
                       <p className="mt-3 text-xs leading-relaxed text-slate-500">O QR Code leva ao perfil público. Este selo identifica uma conta cadastrada e não substitui verificação documental.</p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <button type="button" onClick={() => void downloadProfileQr()} className="btn-outline !py-2 !text-xs"><Download size={15} /> Baixar QR Code</button>
@@ -551,7 +551,7 @@ export default function DashboardPage() {
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600"><Gift size={22} /></span>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-orange-600">Indique e ganhe destaque</p>
-                      <h2 className="font-display text-lg font-bold text-navy-900">Convide sua rede para a ProntObra</h2>
+                      <h2 className="font-display text-lg font-bold text-navy-900">Convide sua rede para a OneClickObra</h2>
                       <p className="mt-1 text-sm text-slate-600">Ganhe 10 pontos por cada indicação que concluir o cadastro e confirmar o e-mail.</p>
                     </div>
                   </div>
@@ -575,7 +575,7 @@ export default function DashboardPage() {
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-700"><Bot size={22} /></span>
                   <div>
                     <h2 className="font-display text-lg font-bold text-navy-900">WhatsApp &amp; Automação IA</h2>
-                    <p className="mt-1 text-sm text-gray-500">Valide seu número e escolha quais mensagens deseja receber da ProntObra.</p>
+                    <p className="mt-1 text-sm text-gray-500">Valide seu número e escolha quais mensagens deseja receber da OneClickObra.</p>
                   </div>
                 </div>
                 <form onSubmit={(event) => void handleSaveWhatsAppSettings(event)} className="mt-5 space-y-4">
@@ -730,7 +730,7 @@ export default function DashboardPage() {
                     )}
                     <div className="mt-8 border-t border-gray-100 pt-6">
                       <h3 className="font-display text-base font-bold text-navy-900">E-mail da conta</h3>
-                      <p className="mt-1 text-sm text-gray-500">Altere o endereço principal usado para entrar na ProntObra.</p>
+                      <p className="mt-1 text-sm text-gray-500">Altere o endereço principal usado para entrar na OneClickObra.</p>
                       {emailMessage && <p role="status" className="mt-3 rounded-lg bg-blue-50 p-3 text-sm text-blue-800">{emailMessage}</p>}
                       <form onSubmit={(event) => void handleUpdateEmail(event)} className="mt-3 flex flex-col gap-3 sm:flex-row">
                         <input type="email" required value={newEmail} onChange={(event) => setNewEmail(event.target.value)} placeholder={user.email} className="input-field flex-1" aria-label="Novo e-mail" />

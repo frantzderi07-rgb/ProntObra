@@ -50,17 +50,17 @@ export default function Header() {
       <header className="sticky top-0 z-40">
         <div className="brand-banner relative isolate overflow-hidden bg-gradient-to-r from-[#07193D] via-[#0B2863] to-[#113D94] text-white">
           <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-1 px-4 py-3 sm:px-6 lg:px-8">
-            <button type="button" onClick={() => goTo({ name: 'home' })} className="brand-banner-logo text-center" aria-label="ProntObra - Início">
+            <button type="button" onClick={() => goTo({ name: 'home' })} className="brand-banner-logo text-center" aria-label="OneClickObra - Início">
               <Logo size="lg" />
             </button>
-            <div role="marquee" aria-label="Quem entende de obra, encontra na ProntObra" className="brand-banner-slogan-window w-full overflow-hidden text-center text-xs font-medium text-white/85 sm:text-sm">
-              <span className="brand-banner-slogan-track whitespace-nowrap">Quem entende de obra, encontra na ProntObra</span>
+            <div role="marquee" aria-label="Quem entende de obra, encontra na OneClickObra" className="brand-banner-slogan-window w-full overflow-hidden text-center text-xs font-medium text-white/85 sm:text-sm">
+              <span className="brand-banner-slogan-track whitespace-nowrap">Quem entende de obra, encontra na OneClickObra</span>
             </div>
           </div>
         </div>
         <div className="border-b border-stone-200 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
-          <button type="button" onClick={() => goTo({ name: 'home' })} className="max-w-[13rem] shrink-0 sm:max-w-none" aria-label="ProntObra - Início"><Logo size="sm" /></button>
+          <button type="button" onClick={() => goTo({ name: 'home' })} className="max-w-[13rem] shrink-0 sm:max-w-none" aria-label="OneClickObra - Início"><Logo size="sm" /></button>
           <nav aria-label="Navegação principal" className="hidden items-center gap-3 xl:flex 2xl:gap-4">
             {links.map(navLink)}
             {!user && (

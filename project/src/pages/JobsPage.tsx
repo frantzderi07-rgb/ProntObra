@@ -75,7 +75,7 @@ export default function JobsPage({ initialSpecialty = 'all', initialCity = 'all'
       setAlertError('O canal de alertas via WhatsApp está temporariamente indisponível.');
       return;
     }
-    const message = `Olá! Quero receber alertas de novas oportunidades da ProntObra.\nMeu WhatsApp: ${alertPhone}\nCidade de interesse: ${city}`;
+    const message = `Olá! Quero receber alertas de novas oportunidades da OneClickObra.\nMeu WhatsApp: ${alertPhone}\nCidade de interesse: ${city}`;
     setAlertUrl(`https://wa.me/${number}?text=${encodeURIComponent(message)}`);
   };
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, HardHat, Mail } from 'lucide-react';
 import { useNav, type Page } from '@/lib/nav';
 
-const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&format=png&data=${encodeURIComponent('https://prontobra.vercel.app/')}`;
+const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&format=png&data=${encodeURIComponent('https://OneClickObra.vercel.app/')}`;
 const qrCodeDownloadUrl = `${qrCodeUrl}&download=1`;
 
 const footerLinks: { title: string; links: { label: string; page: Page }[] }[] = [
@@ -19,9 +19,9 @@ export default function Footer() {
 
   const subscribe = (event: React.FormEvent) => {
     event.preventDefault();
-    const subject = encodeURIComponent('Novidades ProntObra');
-    const body = encodeURIComponent(`Quero receber novidades da ProntObra neste e-mail: ${email}`);
-    window.location.href = `mailto:prontobra@gmail.com?subject=${subject}&body=${body}`;
+    const subject = encodeURIComponent('Novidades OneClickObra');
+    const body = encodeURIComponent(`Quero receber novidades da OneClickObra neste e-mail: ${email}`);
+    window.location.href = `mailto:OneClickObra@gmail.com?subject=${subject}&body=${body}`;
     setNotice('Seu aplicativo de e-mail foi solicitado para concluir a inscrição.');
   };
 
@@ -34,7 +34,7 @@ export default function Footer() {
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-600"><HardHat className="h-5 w-5 text-white" strokeWidth={2.5} /></span>
               <span translate="no" className="notranslate font-display text-xl font-extrabold">Pronto<span className="text-orange-400">bra</span></span>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-white/65">Quem entende de obra, encontra na ProntObra.</p>
+            <p className="mt-4 text-sm leading-relaxed text-white/65">Quem entende de obra, encontra na OneClickObra.</p>
           </div>
           {footerLinks.map((column) => (
             <div key={column.title}>
@@ -47,17 +47,17 @@ export default function Footer() {
         </div>
 
         <form onSubmit={subscribe} className="mt-9 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div><h2 className="font-display font-bold">Receba novidades da <span translate="no" className="notranslate">ProntObra</span></h2><p className="mt-1 text-sm text-white/60">Conteúdos, oportunidades e atualizações da plataforma.</p></div>
+          <div><h2 className="font-display font-bold">Receba novidades da <span translate="no" className="notranslate">OneClickObra</span></h2><p className="mt-1 text-sm text-white/60">Conteúdos, oportunidades e atualizações da plataforma.</p></div>
           <div className="flex w-full gap-2 sm:max-w-md"><label htmlFor="newsletter-email" className="sr-only">Seu e-mail</label><input id="newsletter-email" required type="email" value={email} onChange={(event) => setEmail(event.target.value)} className="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-orange-400" placeholder="voce@email.com" /><button className="btn-primary !px-4 !py-2.5"><Mail size={16} /><span className="hidden sm:inline">Inscrever</span><ArrowRight size={16} /></button></div>
           {notice && <p role="status" className="text-xs text-orange-200 sm:basis-full">{notice}</p>}
         </form>
 
         <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-center sm:flex-row sm:justify-center sm:text-left">
-          <img src={qrCodeUrl} alt="QR Code para acessar a ProntObra pelo celular" width={160} height={160} loading="lazy" className="rounded-xl bg-white p-2" />
+          <img src={qrCodeUrl} alt="QR Code para acessar a OneClickObra pelo celular" width={160} height={160} loading="lazy" className="rounded-xl bg-white p-2" />
           <div>
             <h2 className="font-display text-lg font-bold">Acesse pelo celular</h2>
             <p className="mt-1 text-sm text-white/60">Aponte a câmera do celular para o QR Code.</p>
-            <a href={qrCodeDownloadUrl} download="prontobra-qr-code.png" className="btn-primary mt-3 inline-flex">Baixar QR Code</a>
+            <a href={qrCodeDownloadUrl} download="OneClickObra-qr-code.png" className="btn-primary mt-3 inline-flex">Baixar QR Code</a>
           </div>
         </div>
 
@@ -68,7 +68,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-7 border-t border-white/10 pt-5 text-center text-xs text-white/50">
-          © 2026 <span translate="no" className="notranslate">ProntObra</span> — Todos os direitos reservados <span className="mx-1 hidden sm:inline">|</span><br className="sm:hidden" /> Gestão: 2026 ProntObra- Todos os direitos reservados.Proibida a reprodução sem autorização.
+          © 2026 <span translate="no" className="notranslate">OneClickObra</span> — Todos os direitos reservados <span className="mx-1 hidden sm:inline">|</span><br className="sm:hidden" /> Gestão: 2026 OneClickObra- Todos os direitos reservados.Proibida a reprodução sem autorização.
         </div>
       </div>
     </footer>

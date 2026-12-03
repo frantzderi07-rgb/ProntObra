@@ -9,7 +9,7 @@ interface QuickContactModalProps {
 }
 
 export default function QuickContactModal({ professional, open, onClose }: QuickContactModalProps) {
-  const [message, setMessage] = useState(`Olá ${professional.full_name}, encontrei seu perfil na ProntObra e gostaria de solicitar um orçamento.`);
+  const [message, setMessage] = useState(`Olá ${professional.full_name}, encontrei seu perfil na OneClickObra e gostaria de solicitar um orçamento.`);
   const [referring, setReferring] = useState(false);
   const [colleague, setColleague] = useState('');
   const [status, setStatus] = useState('');
@@ -25,7 +25,7 @@ export default function QuickContactModal({ professional, open, onClose }: Quick
       window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(composedMessage)}`, '_blank', 'noopener,noreferrer');
       setStatus('Conversa aberta no WhatsApp em uma nova aba.');
     } else if (professional.email) {
-      window.location.href = `mailto:${professional.email}?subject=${encodeURIComponent('Contato pela ProntObra')}&body=${encodeURIComponent(composedMessage)}`;
+      window.location.href = `mailto:${professional.email}?subject=${encodeURIComponent('Contato pela OneClickObra')}&body=${encodeURIComponent(composedMessage)}`;
       setStatus('Seu aplicativo de e-mail foi aberto.');
     } else {
       setStatus('Este profissional ainda não cadastrou telefone ou e-mail para contato.');

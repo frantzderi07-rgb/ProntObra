@@ -66,11 +66,11 @@ export default function CommunityFeed() {
       }
     };
     void syncPosts();
-    window.addEventListener('prontobra:community-changed', syncPosts);
+    window.addEventListener('OneClickObra:community-changed', syncPosts);
     window.addEventListener('storage', syncPosts);
     return () => {
       active = false;
-      window.removeEventListener('prontobra:community-changed', syncPosts);
+      window.removeEventListener('OneClickObra:community-changed', syncPosts);
       window.removeEventListener('storage', syncPosts);
     };
   }, []);
@@ -87,7 +87,7 @@ export default function CommunityFeed() {
 
   const updatePosts = (next: CommunityPost[]) => setPosts([...next].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
   const authorName = profile?.full_name || 'Profissional da comunidade';
-  const visitorId = user?.id ?? 'prontobra-visitor';
+  const visitorId = user?.id ?? 'OneClickObra-visitor';
   const canPublish = profile?.user_type === 'professional';
 
   const handlePublish = async (event: React.FormEvent) => {
@@ -209,7 +209,7 @@ export default function CommunityFeed() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-orange-600">Comunidade ProntObra</p>
+            <p className="text-sm font-bold uppercase tracking-wider text-orange-600">Comunidade OneClickObra</p>
             <h2 className="mt-2 section-title">Feed da obra</h2>
             <p className="mt-2 text-sm text-gray-600">Compartilhe serviços recentes, reconheça bons trabalhos e troque dicas com a comunidade.</p>
           </div>

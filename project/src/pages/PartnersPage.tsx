@@ -89,7 +89,7 @@ const sponsorshipTiers: PlanTier[] = [
       'Indicação em orçamentos na região da loja',
       'Acesso a pedidos de grandes obras',
       'Relatório semanal completo',
-      '1 postagem por mês nas redes sociais ProntObra',
+      '1 postagem por mês nas redes sociais OneClickObra',
     ],
   },
   {
@@ -114,7 +114,7 @@ const sponsorshipTiers: PlanTier[] = [
       'Indicação em orçamentos em toda a plataforma',
       'Acesso antecipado (VIP) a pedidos de grandes obras',
       'Relatório em tempo real + Suporte VIP dedicado',
-      '4 postagens por mês + Stories nas redes sociais ProntObra',
+      '4 postagens por mês + Stories nas redes sociais OneClickObra',
     ],
   },
 ];
@@ -136,7 +136,7 @@ const testimonials = [
     name: 'Roberto Mendes',
     role: 'Engenheiro Civil • RM Engenharia',
     quote:
-      'Ter o selo de parceiro verificado na ProntObra passa muita credibilidade para quem está começando uma obra e busca fornecedores sérios.',
+      'Ter o selo de parceiro verificado na OneClickObra passa muita credibilidade para quem está começando uma obra e busca fornecedores sérios.',
   },
 ];
   export default function PartnersPage() {
@@ -167,7 +167,7 @@ const testimonials = [
           </h1>
 
           <p className="mt-4 text-base text-slate-600 sm:text-lg">
-            Escolha a cota ideal para destacar sua loja ou serviço na ProntObra e garanta valores promocionais.
+            Escolha a cota ideal para destacar sua loja ou serviço na OneClickObra e garanta valores promocionais.
           </p>
 
           <div className="mt-8 inline-flex items-center rounded-full border border-slate-200 bg-white p-1 shadow-sm">
@@ -286,7 +286,7 @@ const testimonials = [
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
-              Para quem é a ProntObra
+              Para quem é a OneClickObra
             </span>
             <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
               Segmentos que mais crescem na plataforma
@@ -335,7 +335,7 @@ const testimonials = [
               <span>Prova Social</span>
             </div>
             <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
-              Depoimentos de quem já é parceiro ProntObra
+              Depoimentos de quem já é parceiro OneClickObra
             </h2>
             <p className="mt-2 text-sm text-slate-600">
               Veja como empresas e profissionais estão gerando negócios todos os dias.

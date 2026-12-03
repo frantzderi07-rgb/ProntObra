@@ -31,7 +31,7 @@ export default function CommunityPage({ professionals = [], jobs = [] }: Communi
     <div className="min-h-screen animate-fade-in bg-[#F7F5F0]">
       <PageHero
         pageLabel="Comunidade"
-        eyebrow="Comunidade ProntObra"
+        eyebrow="Comunidade OneClickObra"
         icon={HardHat}
         title="Cada obra fica melhor quando a gente constrói junto."
         description="Compartilhe experiências, reconheça bons trabalhos e encontre ideias para fortalecer a comunidade da construção."

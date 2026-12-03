@@ -50,10 +50,10 @@ export default function ProfessionalDetailPage({ id }: ProfessionalDetailPagePro
       if (!professional) return;
       setReactions(Object.fromEntries(professional.portfolio_photos.map((photo) => [photo.id, getPhotoReactions(photo.id)])));
     };
-    window.addEventListener('prontobra:data-changed', syncReactions);
+    window.addEventListener('OneClickObra:data-changed', syncReactions);
     window.addEventListener('storage', syncReactions);
     return () => {
-      window.removeEventListener('prontobra:data-changed', syncReactions);
+      window.removeEventListener('OneClickObra:data-changed', syncReactions);
       window.removeEventListener('storage', syncReactions);
     };
   }, [professional]);
@@ -76,11 +76,11 @@ export default function ProfessionalDetailPage({ id }: ProfessionalDetailPagePro
   }
 
   const p = professional;
-  const waLink = p.phone ? `https://wa.me/55${p.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Olá ${p.full_name}, encontrei seu perfil na ProntObra e gostaria de solicitar um orçamento.`)}` : null;
+  const waLink = p.phone ? `https://wa.me/55${p.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Olá ${p.full_name}, encontrei seu perfil na OneClickObra e gostaria de solicitar um orçamento.`)}` : null;
   const shareProfile = async () => {
     const url = `${window.location.origin}/profissionais/${encodeURIComponent(p.id)}`;
     try {
-      if (navigator.share) await navigator.share({ title: `Perfil de ${p.full_name} | ProntObra`, url });
+      if (navigator.share) await navigator.share({ title: `Perfil de ${p.full_name} | OneClickObra`, url });
       else {
         await navigator.clipboard.writeText(url);
         setShareMessage('Link copiado!');
@@ -120,7 +120,7 @@ export default function ProfessionalDetailPage({ id }: ProfessionalDetailPagePro
                     <span className="flex items-center gap-1"><Clock size={12} /> {p.experience_years} anos de experiência</span>
                   </div>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    <span className="badge bg-slate-100 text-slate-700"><ShieldCheck size={13} /> Perfil ProntObra</span>
+                    <span className="badge bg-slate-100 text-slate-700"><ShieldCheck size={13} /> Perfil OneClickObra</span>
                     {p.is_featured && <span className="badge bg-orange-50 text-orange-800"><BadgeCheck size={13} /> Destaque VIP</span>}
                     {!!p.certifications?.length && <span className="badge bg-amber-50 text-amber-700"><Award size={13} /> Profissional Certificado</span>}
                     <span className={`badge ${p.is_available === false ? 'bg-gray-100 text-gray-700' : 'bg-green-50 text-green-700'}`}>
@@ -262,7 +262,7 @@ export default function ProfessionalDetailPage({ id }: ProfessionalDetailPagePro
                 </div>
               </div>
               <div className="card p-5 text-center">
-                <h3 className="font-display font-bold text-navy-900">Crachá Digital ProntObra</h3>
+                <h3 className="font-display font-bold text-navy-900">Crachá Digital OneClickObra</h3>
                 <p className="mt-1 text-xs text-gray-500">Aponte a câmera para abrir este perfil público.</p>
                 {badgeQr ? <img src={badgeQr} alt={`QR Code do perfil de ${p.full_name}`} className="mx-auto mt-3 h-36 w-36" /> : <div className="mx-auto mt-3 h-36 w-36 animate-pulse rounded-xl bg-slate-100" />}
                 <p className="mt-2 text-sm font-bold text-navy-900">{p.full_name}</p>

@@ -20,16 +20,16 @@ export default function ProfessionalCard({ professional: p }: ProfessionalCardPr
   const directPhone = p.whatsapp_number || p.phone;
   const phoneDigits = directPhone?.replace(/\D/g, '') ?? '';
   const whatsappUrl = phoneDigits
-    ? `https://wa.me/${phoneDigits.startsWith('55') ? phoneDigits : `55${phoneDigits}`}?text=${encodeURIComponent(`Olá ${p.full_name}, encontrei seu perfil na ProntObra e gostaria de solicitar um orçamento.`)}`
+    ? `https://wa.me/${phoneDigits.startsWith('55') ? phoneDigits : `55${phoneDigits}`}?text=${encodeURIComponent(`Olá ${p.full_name}, encontrei seu perfil na OneClickObra e gostaria de solicitar um orçamento.`)}`
     : '';
 
   useEffect(() => {
     const syncReactions = () => setReactions(coverPhotoId ? getPhotoReactions(coverPhotoId) : []);
     syncReactions();
-    window.addEventListener('prontobra:data-changed', syncReactions);
+    window.addEventListener('OneClickObra:data-changed', syncReactions);
     window.addEventListener('storage', syncReactions);
     return () => {
-      window.removeEventListener('prontobra:data-changed', syncReactions);
+      window.removeEventListener('OneClickObra:data-changed', syncReactions);
       window.removeEventListener('storage', syncReactions);
     };
   }, [coverPhotoId]);
@@ -38,7 +38,7 @@ export default function ProfessionalCard({ professional: p }: ProfessionalCardPr
     const url = `${window.location.origin}/profissionais/${encodeURIComponent(p.id)}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: `Perfil de ${p.full_name} | ProntObra`, url });
+        await navigator.share({ title: `Perfil de ${p.full_name} | OneClickObra`, url });
       } else {
         await navigator.clipboard.writeText(url);
         setShareMessage('Link copiado!');
@@ -92,7 +92,7 @@ export default function ProfessionalCard({ professional: p }: ProfessionalCardPr
               <MapPin size={12} /> {p.city} — {p.state}
             </p>
             <div className="mt-1 flex flex-wrap gap-1">
-              <span className="badge bg-slate-100 !px-2 !py-0.5 text-slate-700"><ShieldCheck size={11} /> Perfil ProntObra</span>
+              <span className="badge bg-slate-100 !px-2 !py-0.5 text-slate-700"><ShieldCheck size={11} /> Perfil OneClickObra</span>
               {!!p.certifications?.length && <span className="badge bg-green-50 !px-2 !py-0.5 text-green-700"><ShieldCheck size={11} /> Verificado</span>}
             </div>
           </div>

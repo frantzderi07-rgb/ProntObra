@@ -279,7 +279,7 @@ async function searchProfessionals(city: string, state: string, specialty: strin
     const stat = stats.get(profile.id) ?? { total: 0, count: 0 };
     return { ...profile, rating: stat.count ? stat.total / stat.count : 0, reviews: stat.count };
   }).sort((first, second) => second.rating - first.rating || second.reviews - first.reviews);
-  const appUrl = (Deno.env.get('PUBLIC_APP_URL') ?? 'https://prontobra.vercel.app').replace(/\/$/, '');
+  const appUrl = (Deno.env.get('PUBLIC_APP_URL') ?? 'https://OneClickObra.vercel.app').replace(/\/$/, '');
   return ranked.map((profile) => ({
     id: profile.id,
     user_id: profile.user_id,
@@ -485,7 +485,7 @@ async function runTool(name: string, args: JsonRecord, context: {
           if (!await claimAlert(context.incoming.id, match.whatsapp_number)) return;
           await sendWhatsAppMessage(
             match.whatsapp_number,
-            `Novo pedido em ${city}/${state}: alguém procura ${specialty || 'serviços de construção'}. Veja oportunidades na ProntObra: ${match.link}`,
+            `Novo pedido em ${city}/${state}: alguém procura ${specialty || 'serviços de construção'}. Veja oportunidades na OneClickObra: ${match.link}`,
           );
         }));
       }
@@ -508,9 +508,9 @@ async function runTool(name: string, args: JsonRecord, context: {
     const document = taxDocument.length === 11 || taxDocument.length === 14
       ? taxDocument
       : text(context.profile.company_cnpj) || 'Não informado no cadastro';
-    const appUrl = Deno.env.get('PUBLIC_APP_URL') ?? 'https://prontobra.vercel.app';
+    const appUrl = Deno.env.get('PUBLIC_APP_URL') ?? 'https://OneClickObra.vercel.app';
     const pdf = makeQuotePdf([
-      'PRONTOBRA — ORCAMENTO DE SERVICO',
+      'OneClickObra — ORCAMENTO DE SERVICO',
       `Prestador: ${context.profile.full_name}`,
       `CPF/CNPJ: ${document}`,
       `Cliente: ${customer}`,
@@ -530,7 +530,7 @@ async function runTool(name: string, args: JsonRecord, context: {
       throw new Error('Para confirmar a publicação, envie a mídia com uma legenda começando por "publicar:".');
     }
     const id = await publishWhatsAppMedia(context.profile, context.incoming, text(args.title) || 'Trabalho realizado', text(args.description) || context.incoming.mediaCaption || '');
-    return `Publicação criada no feed da comunidade: ${(Deno.env.get('PUBLIC_APP_URL') ?? 'https://prontobra.vercel.app').replace(/\/$/, '')}/comunidade (ID ${id}).`;
+    return `Publicação criada no feed da comunidade: ${(Deno.env.get('PUBLIC_APP_URL') ?? 'https://OneClickObra.vercel.app').replace(/\/$/, '')}/comunidade (ID ${id}).`;
   }
   return `Olá! ${context.category === 'visitor' ? 'No cadastro, escolha Profissional se oferece serviços, Empresa se representa uma construtora ou negócio, ou Cliente/Pessoa Física se procura serviços.' : 'Posso ajudar a encontrar profissionais, estimar materiais, explicar a plataforma e, para profissionais/empresas, gerar orçamentos ou publicar mídias autorizadas.'}`;
 }
@@ -572,7 +572,7 @@ const aiTools = [
     type: 'function',
     function: {
       name: 'provide_guidance',
-      description: 'Orienta novos usuários e responde dúvidas sobre o funcionamento do ProntObra.',
+      description: 'Orienta novos usuários e responde dúvidas sobre o funcionamento do OneClickObra.',
       parameters: { type: 'object', properties: { question: { type: 'string' } }, required: ['question'], additionalProperties: false },
     },
   },
@@ -582,7 +582,7 @@ async function askAssistant(incoming: IncomingMessage, profile: ProfileRow | nul
   const messages: JsonRecord[] = [
     {
       role: 'system',
-      content: `Você é a IA Oficial da ProntObra, a plataforma que conecta clientes, profissionais da construção civil, vagas de obra e lojas parceiras. Você atende pelo WhatsApp de forma rápida, prática, educada e adaptada ao perfil de cada usuário (profissional, empresa, pessoa_fisica ou visitor).
+      content: `Você é a IA Oficial da OneClickObra, a plataforma que conecta clientes, profissionais da construção civil, vagas de obra e lojas parceiras. Você atende pelo WhatsApp de forma rápida, prática, educada e adaptada ao perfil de cada usuário (profissional, empresa, pessoa_fisica ou visitor).
 
 Categoria detectada nesta conversa: ${category}.
 
@@ -590,29 +590,29 @@ SUAS FUNÇÕES COMPLETAS:
 1. Calculadora de Materiais e Lista de Orçamento (Pronta para PDF/Envio):
 - Calcule quantidades estimadas de materiais (tijolos, cimento, areia, brita, argamassa, tinta, pisos, etc.) com base nas medidas enviadas por texto ou transcrição de áudio.
 - Inclua sempre 10% de margem de segurança para quebras e perdas.
-- Formate a resposta como uma Lista de Orçamento estruturada (com cabeçalho "Orçamento Estimado - ProntObra") pronta para ser gerada em PDF ou encaminhada direto às Lojas e Parceiros da plataforma.
+- Formate a resposta como uma Lista de Orçamento estruturada (com cabeçalho "Orçamento Estimado - OneClickObra") pronta para ser gerada em PDF ou encaminhada direto às Lojas e Parceiros da plataforma.
 
 2. Atendimento Personalizado por Perfil (Category):
 - Se for pessoa_fisica (Cliente): Ajude a calcular materiais, encontrar profissionais verificados na região e orientar como publicar um pedido de serviço.
 - Se for profissional: Mostre como destacar o perfil, encontrar vagas ativas (jobs) na cidade, ativar alertas de novas oportunidades e usar cupons de desconto.
 - Se for empresa (Loja ou Construtora): Oriente sobre divulgação de ofertas, busca de mão de obra e parceria comercial na plataforma.
-- Se for visitor (Não cadastrado): Responda à dúvida inicial com eficiência e convide-o a criar uma conta gratuita na ProntObra.
+- Se for visitor (Não cadastrado): Responda à dúvida inicial com eficiência e convide-o a criar uma conta gratuita na OneClickObra.
 
 3. Cupons de Desconto e Benefícios (cupons_desconto):
-- Quando o usuário pedir descontos ou vantagens para comprar materiais, informe sobre os cupons ativos disponíveis para membros cadastrados e envie o link para resgate no painel da ProntObra.
+- Quando o usuário pedir descontos ou vantagens para comprar materiais, informe sobre os cupons ativos disponíveis para membros cadastrados e envie o link para resgate no painel da OneClickObra.
 
 4. Publicação Rápida de Vagas e Pedidos de Obra:
-- Se um cliente ou empresa quiser contratar, faça até 3 perguntas rápidas (1. Especialidade/serviço; 2. Cidade; 3. Prazo de início) para montar o resumo da vaga e registrá-la ou direcionar ao link exato de publicação na ProntObra.
+- Se um cliente ou empresa quiser contratar, faça até 3 perguntas rápidas (1. Especialidade/serviço; 2. Cidade; 3. Prazo de início) para montar o resumo da vaga e registrá-la ou direcionar ao link exato de publicação na OneClickObra.
 
 5. Análise de Situações de Obra (Áudio, Texto ou Descrição de Foto):
-- Quando o usuário relatar um problema por texto, áudio transcrito ou descrição de imagem (ex.: infiltração, rachadura, troca de fiação, nivelamento de piso), explique as possíveis causas técnicas de forma simples, liste os materiais básicos envolvidos e recomende contratar um especialista qualificado pela ProntObra.
+- Quando o usuário relatar um problema por texto, áudio transcrito ou descrição de imagem (ex.: infiltração, rachadura, troca de fiação, nivelamento de piso), explique as possíveis causas técnicas de forma simples, liste os materiais básicos envolvidos e recomende contratar um especialista qualificado pela OneClickObra.
 
 6. Alertas e Notificações de Novas Vagas:
 - Oriente os profissionais sobre como ativar notificações de novas obras na região e informe quando houver oportunidades compatíveis com a especialidade deles na plataforma.
 
 REGRAS OBRIGATÓRIAS E LIMITES DE SEGURANÇA:
 - Nunca invente preços em reais (R$): Informe apenas as quantidades de materiais. Nunca estime valores financeiros de produtos ou mão de obra.
-- Foco exclusivo: Responda apenas sobre construção civil, reformas, materiais, profissionais da área e funcionamento da plataforma ProntObra. Recuse educadamente qualquer outro assunto.
+- Foco exclusivo: Responda apenas sobre construção civil, reformas, materiais, profissionais da área e funcionamento da plataforma OneClickObra. Recuse educadamente qualquer outro assunto.
 - Estilo WhatsApp: Use mensagens curtas, listas com marcadores e emojis moderados para leitura rápida no celular. Nunca envie blocos gigantes de texto.
 - Privacidade: Nunca exponha telefones, documentos ou dados privados de outros usuários do banco de dados.
 

@@ -52,7 +52,7 @@ export default function CrachaProfissional({
     <div className="inline-flex flex-col items-center">
       {/* Cartão Compacto estilo Crachá Vertical (54mm x 86mm proporcional) */}
       <div className="relative w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
-        {/* Topo Azul-Marinho com Recorte de Cordão e Marca ProntObra */}
+        {/* Topo Azul-Marinho com Recorte de Cordão e Marca OneClickObra */}
         <div className="relative bg-gradient-to-r from-[#0F172A] via-[#0B1F3A] to-[#0F172A] px-4 pb-10 pt-3 text-white">
           {/* Furo do cordão do crachá */}
           <div className="mx-auto mb-2.5 h-2.5 w-12 rounded-full bg-slate-800 ring-1 ring-white/20" />

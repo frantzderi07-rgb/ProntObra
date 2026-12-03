@@ -8,7 +8,7 @@ import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 const sampleCoupons = [
   { id: 'cimento-argamassa', discount: '10% OFF', title: 'Cimento e argamassa', partner: 'Lojas de materiais parceiros', detail: 'Desconto sujeito à disponibilidade e às condições da loja.' },
   { id: 'locacao-betoneira', discount: '15% OFF', title: 'Locação de betoneiras', partner: 'Locadoras parceiras', detail: 'Consulte prazos, região de atendimento e disponibilidade.' },
-  { id: 'ferramentas-obra', discount: 'Condição especial', title: 'Ferramentas para sua obra', partner: 'Parceiros ProntObra', detail: 'Apresente seu código ao parceiro para consultar a oferta vigente.' },
+  { id: 'ferramentas-obra', discount: 'Condição especial', title: 'Ferramentas para sua obra', partner: 'Parceiros OneClickObra', detail: 'Apresente seu código ao parceiro para consultar a oferta vigente.' },
 ];
 
 interface Coupon {
@@ -59,7 +59,7 @@ export default function CommunityBenefitsSection() {
     }
     if (!isSupabaseConfigured || getActiveLocalUser()) {
       try {
-        setCouponCodes(JSON.parse(localStorage.getItem(`prontobra:coupons:${user.id}`) ?? '{}') as Record<string, string>);
+        setCouponCodes(JSON.parse(localStorage.getItem(`OneClickObra:coupons:${user.id}`) ?? '{}') as Record<string, string>);
       } catch {
         setCouponCodes({});
       }
@@ -109,7 +109,7 @@ export default function CommunityBenefitsSection() {
       const code = `PO-${couponId.slice(0, 4).toUpperCase()}-${crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase()}`;
       const nextCodes = { ...couponCodes, [couponId]: code };
       try {
-        localStorage.setItem(`prontobra:coupons:${user.id}`, JSON.stringify(nextCodes));
+        localStorage.setItem(`OneClickObra:coupons:${user.id}`, JSON.stringify(nextCodes));
         setCouponCodes(nextCodes);
       } catch (error) {
         console.error('Não foi possível salvar o cupom neste dispositivo:', error);
@@ -125,7 +125,7 @@ export default function CommunityBenefitsSection() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-start gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white"><BadgePercent size={23} /></span>
-            <div><p className="text-sm font-bold uppercase tracking-wider text-orange-700">Benefícios para a comunidade</p><h2 id="coupons-title" className="mt-1 section-title">Clube de Descontos ProntObra</h2><p className="mt-2 text-sm text-slate-600">Resgate seu código e consulte os termos e disponibilidade com o parceiro.</p></div>
+            <div><p className="text-sm font-bold uppercase tracking-wider text-orange-700">Benefícios para a comunidade</p><h2 id="coupons-title" className="mt-1 section-title">Clube de Descontos OneClickObra</h2><p className="mt-2 text-sm text-slate-600">Resgate seu código e consulte os termos e disponibilidade com o parceiro.</p></div>
           </div>
           {message && <p role="status" className="mt-4 rounded-lg bg-white p-3 text-sm text-slate-700 shadow-sm">{message}</p>}
           <div className="mt-6 grid gap-4 md:grid-cols-3">

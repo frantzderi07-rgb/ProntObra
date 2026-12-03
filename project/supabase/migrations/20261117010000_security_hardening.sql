@@ -98,7 +98,7 @@ INSERT INTO public.cupons (slug, discount, title, partner, detail)
 VALUES
   ('cimento-argamassa', '10% OFF', 'Cimento e argamassa', 'Lojas de materiais parceiros', 'Desconto sujeito à disponibilidade e às condições da loja.'),
   ('locacao-betoneira', '15% OFF', 'Locação de betoneiras', 'Locadoras parceiras', 'Consulte prazos, região de atendimento e disponibilidade.'),
-  ('ferramentas-obra', 'Condição especial', 'Ferramentas para sua obra', 'Parceiros ProntObra', 'Apresente seu código ao parceiro para consultar a oferta vigente.')
+  ('ferramentas-obra', 'Condição especial', 'Ferramentas para sua obra', 'Parceiros OneClickObra', 'Apresente seu código ao parceiro para consultar a oferta vigente.')
 ON CONFLICT (slug) DO NOTHING;
 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
