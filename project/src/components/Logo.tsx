@@ -83,7 +83,7 @@ export const Logo: React.FC<LogoProps> = ({
               isDark ? 'text-gray-300' : 'text-gray-600'
             }`}
           >
-            Quem entende de obra, encontra na OneClickObra
+            Quem entende de obra, encontra na OneClickObra.
           </span>
         )}
       </div>
@@ -92,3 +92,38 @@ export const Logo: React.FC<LogoProps> = ({
 };
 
 export default Logo;
+export function OneClickObraMonogramIcon({ className = 'h-9 w-9' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://w3.org"
+      className={className}
+    >
+      <path
+        d="M6 23L24 8L32 14.6"
+        stroke="#0F172A"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M24 8L42 23H37V39H26"
+        stroke="#EA580C"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M11 23V39H17"
+        stroke="#0F172A"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="21" y="18" width="6" height="6" rx="1.2" fill="#EA580C" />
+      <path d="M15 28L27 33L21.5 35L19.5 40.5L15 28Z" fill="#0F172A" />
+    </svg>
+  );
+}
+
