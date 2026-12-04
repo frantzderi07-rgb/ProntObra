@@ -71,7 +71,7 @@ export default function Header() {
     <>
       <header className="sticky top-0 z-40">
         <style>{`
-          /* Étape 1 : défilement gauche -> droite AU-DESSUS du menu noir (0% - 50%) */
+          /* Etap 1 : defileman gòch -> dwat ANLÈ meni nwa a (0% - 50%) */
           @keyframes ocoSloganAboveLoop {
             0% {
               opacity: 1;
@@ -87,7 +87,7 @@ export default function Header() {
             }
           }
 
-          /* Étape 2 : défilement gauche -> droite EN DESSOUS du menu noir (50% - 100%) */
+          /* Etap 2 : defileman gòch -> dwat ANBA meni nwa a (50% - 100%) */
           @keyframes ocoSloganBelowLoop {
             0%, 49.9% {
               opacity: 0;
@@ -103,19 +103,20 @@ export default function Header() {
             }
           }
 
+          /* Vitès redwi a 24s pou l pase pi dousman */
           .oco-slogan-above {
-            animation: ocoSloganAboveLoop 12s linear infinite;
+            animation: ocoSloganAboveLoop 24s linear infinite;
           }
 
           .oco-slogan-below {
-            animation: ocoSloganBelowLoop 12s linear infinite;
+            animation: ocoSloganBelowLoop 24s linear infinite;
           }
         `}</style>
 
-        {/* 1. Bannière supérieure Midnight Navy tout en haut */}
+        {/* 1. Banyè siperyè Midnight Navy tout anlè */}
         <TopBrandBanner onNavigateHome={() => goTo({ name: 'home' })} />
 
-        {/* Fine bande d'animation AU-DESSUS du menu noir (Étape 1) */}
+        {/* Ti bann animasyon ANLÈ meni nwa a (Etap 1) */}
         <div
           aria-hidden="true"
           className="relative h-5 w-full overflow-hidden border-b border-zinc-800/80 bg-zinc-950 text-[11px] font-medium tracking-wide text-zinc-300"
@@ -125,7 +126,7 @@ export default function Header() {
           </span>
         </div>
 
-        {/* 2. Barre de navigation Dark Charcoal (bg-zinc-900) */}
+        {/* 2. Ba navigasyon Dark Charcoal (bg-zinc-900) */}
         <div className="border-b border-zinc-800 bg-zinc-900/95 text-white shadow-md backdrop-blur-md">
           <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
             <button
@@ -259,7 +260,7 @@ export default function Header() {
           )}
         </div>
 
-        {/* Fine bande d'animation EN DESSOUS du menu noir (Étape 2) */}
+        {/* Ti bann animasyon ANBA meni nwa a (Etap 2) */}
         <div
           role="marquee"
           aria-label={SLOGAN}

@@ -21,37 +21,37 @@ const SECTION_VISUALS: Record<string, SectionVisual> = {
   professionals: {
     tag: 'Profissionais',
     alt: 'Engenheiro e especialista analisando projeto de construção civil',
-    src: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
+    src: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85',
   },
   jobs: {
     tag: 'Vagas & Obras',
     alt: 'Andamento de obra moderna com estrutura e acabamento',
-    src: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+    src: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=85',
   },
   tools: {
     tag: 'Ferramentas',
-    alt: 'Plantas arquitetônicas e ferramentas de planejamento de obra',
-    src: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Ferramentas profissionais, nível e projeto técnico sobre bancada de obra',
+    src: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85',
   },
   learn: {
     tag: 'Aprender',
     alt: 'Guias, normas técnicas e conhecimento aplicado à obra',
-    src: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
+    src: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85',
   },
   community: {
     tag: 'Comunidade',
     alt: 'Troca de experiências entre profissionais da construção civil',
-    src: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80',
+    src: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85',
   },
   partners: {
-    tag: 'Parceiros',
-    alt: 'Parceiros e soluções completas para construção e reforma',
-    src: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+    tag: 'Parceiros & Empresas',
+    alt: 'Empresas parceiras, engenheiros e fornecedores colaborando em projeto de construção',
+    src: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=85',
   },
   about: {
     tag: 'Sobre',
     alt: 'Arquitetura contemporânea e execução de obra com qualidade',
-    src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+    src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
   },
 };
 
@@ -77,7 +77,7 @@ export default function PageHero({
   return (
     <section className="relative overflow-hidden border-b border-slate-800 bg-slate-900 text-white">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:py-12 lg:px-8">
-        {/* Colonne de gauche : phrases et titres originaux intacts */}
+        {/* Kolòn gòch : tit ak tèks orijinal chak seksyon */}
         <div className="lg:col-span-7">
           {badge && (
             <span className="inline-flex items-center rounded-full border border-orange-500/30 bg-[#F97316]/15 px-3.5 py-1 text-xs font-semibold text-[#FB923C]">
@@ -100,7 +100,7 @@ export default function PageHero({
           {children && <div className="mt-5">{children}</div>}
         </div>
 
-        {/* Colonne de droite : image stylisée avec cadre arrondi, halo discret et badge discret */}
+        {/* Kolòn dwat : imaj modèn stilize adapte ak chak seksyon */}
         <div className="relative lg:col-span-5">
           <div
             aria-hidden="true"
