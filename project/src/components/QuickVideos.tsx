@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, Play, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
 
 const videos = [
   {
@@ -30,39 +30,144 @@ const videos = [
 
 export default function QuickVideos() {
   const [selected, setSelected] = useState<(typeof videos)[number] | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + videos.length) % videos.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % videos.length);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = touchStartX.current - endX;
+    if (Math.abs(delta) > 45) {
+      if (delta > 0) handleNext();
+      else handlePrev();
+    }
+    touchStartX.current = null;
+  };
 
   return (
     <>
-      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8">
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="quick-videos-title">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-orange-600">OneClickObra em ação</p>
-              <h2 className="mt-2 section-title">Vídeos rápidos & reels da obra</h2>
+              <p className="text-sm font-bold uppercase tracking-wider text-[#D94E28]">OneClickObra em ação</p>
+              <h2 id="quick-videos-title" className="mt-2 section-title">Vídeos rápidos &amp; reels da obra</h2>
               <p className="mt-2 text-sm text-gray-600">Conheça a plataforma, veja ideias de transformação e aprenda uma dica prática.</p>
             </div>
-            <span className="badge self-start bg-navy-50 text-navy-700 sm:self-auto">Players carregam só ao clicar</span>
+            <div className="flex items-center gap-3 self-start sm:self-auto">
+              <span className="badge bg-[#FAF7F2] text-slate-700 border border-stone-200">Players carregam só ao clicar</span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Vídeo anterior"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FAF7F2] text-slate-700 transition hover:border-[#D94E28] hover:text-[#D94E28]"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Próximo vídeo"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-[#FAF7F2] text-slate-700 transition hover:border-[#D94E28] hover:text-[#D94E28]"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="mt-7 grid gap-5 md:grid-cols-3">
-            {videos.map((video) => (
-              <button
-                type="button"
-                key={video.title}
-                onClick={() => setSelected(video)}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+
+          {/* Carrossel mobile com swipe */}
+          <div
+            className="mt-7 md:hidden"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div className="overflow-hidden rounded-2xl">
+              <div
+                className="flex transition-transform duration-300 ease-out"
+                style={{ transform: `translateX(-${activeIndex * 100}%)` }}
               >
-                <span className="relative block aspect-video overflow-hidden bg-navy-900">
-                  <img src={video.thumbnail} alt={video.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                  <span className="absolute inset-0 bg-navy-950/25 transition group-hover:bg-navy-950/40" />
-                  <span className="absolute left-3 top-3 rounded-full bg-orange-500 px-3 py-1 text-[11px] font-bold text-white">{video.tag}</span>
-                  <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-orange-600 shadow-lg transition group-hover:scale-110"><Play size={23} fill="currentColor" /></span>
-                </span>
-                <span className="block p-5">
-                  <span className="block font-display text-lg font-bold text-navy-900">{video.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-gray-600">{video.description}</span>
-                </span>
-              </button>
-            ))}
+                {videos.map((video) => (
+                  <div key={video.title} className="w-full shrink-0 px-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(video)}
+                      className="group w-full overflow-hidden rounded-2xl border border-stone-200 bg-[#FFFDF9] text-left shadow-sm transition hover:border-[#D94E28]/60"
+                    >
+                      <span className="relative block aspect-video overflow-hidden bg-navy-900">
+                        <img src={video.thumbnail} alt={video.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                        <span className="absolute inset-0 bg-navy-950/25 transition group-hover:bg-navy-950/40" />
+                        <span className="absolute left-3 top-3 rounded-full bg-[#D94E28] px-3 py-1 text-[11px] font-bold text-white">{video.tag}</span>
+                        <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#D94E28] shadow-lg transition group-hover:scale-110"><Play size={23} fill="currentColor" /></span>
+                      </span>
+                      <span className="block p-5">
+                        <span className="block font-display text-lg font-bold text-navy-900">{video.title}</span>
+                        <span className="mt-2 block text-sm leading-relaxed text-gray-600">{video.description}</span>
+                      </span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {videos.map((video, idx) => (
+                <button
+                  key={video.title}
+                  type="button"
+                  aria-label={`Selecionar vídeo ${idx + 1}: ${video.title}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-2.5 rounded-full transition-all ${
+                    activeIndex === idx ? 'w-7 bg-[#D94E28]' : 'w-2.5 bg-stone-300'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Grade interativa em telas médias e grandes */}
+          <div className="mt-7 hidden gap-5 md:grid md:grid-cols-3">
+            {videos.map((video, idx) => {
+              const isHighlighted = activeIndex === idx;
+              return (
+                <button
+                  type="button"
+                  key={video.title}
+                  onClick={() => {
+                    setActiveIndex(idx);
+                    setSelected(video);
+                  }}
+                  className={`group overflow-hidden rounded-2xl border bg-[#FFFDF9] text-left transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                    isHighlighted
+                      ? 'border-[#D94E28] shadow-lg ring-2 ring-[#D94E28]/15'
+                      : 'border-stone-200 shadow-sm hover:border-[#D94E28]/60'
+                  }`}
+                >
+                  <span className="relative block aspect-video overflow-hidden bg-navy-900">
+                    <img src={video.thumbnail} alt={video.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <span className="absolute inset-0 bg-navy-950/25 transition group-hover:bg-navy-950/40" />
+                    <span className="absolute left-3 top-3 rounded-full bg-[#D94E28] px-3 py-1 text-[11px] font-bold text-white">{video.tag}</span>
+                    <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#D94E28] shadow-lg transition group-hover:scale-110"><Play size={23} fill="currentColor" /></span>
+                  </span>
+                  <span className="block p-5">
+                    <span className="block font-display text-lg font-bold text-navy-900">{video.title}</span>
+                    <span className="mt-2 block text-sm leading-relaxed text-gray-600">{video.description}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
