@@ -4,6 +4,7 @@ import { useAuth } from '@/lib/auth';
 import { useNav, type Page } from '@/lib/nav';
 import type { UserType } from '@/lib/types';
 import Logo from './Logo';
+import TopBrandBanner from './TopBrandBanner';
 import AuthModal from './AuthModal';
 
 const links: { label: string; page: Page }[] = [
@@ -55,7 +56,6 @@ export default function Header() {
         }`}
       >
         {label}
-        {/* Liy zoranj ki glise anba lyen an */}
         <span
           className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-[#F97316] transition-transform duration-300 ease-out ${
             active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
@@ -68,7 +68,10 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-40">
-        {/* Ba meni Chabon (bg-zinc-900) */}
+        {/* 1. Banyè Ble Maren Nwa (bg-slate-900) tout anlè */}
+        <TopBrandBanner onNavigateHome={() => goTo({ name: 'home' })} />
+
+        {/* 2. Ba meni Chabon (bg-zinc-900) jis anba l */}
         <div className="border-b border-zinc-800 bg-zinc-900/95 text-white shadow-md backdrop-blur-md">
           <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
             <button
@@ -77,10 +80,13 @@ export default function Header() {
               className="shrink-0"
               aria-label="OneClickObra - Início"
             >
-              <Logo size="sm" variant="dark" />
+              <Logo size="sm" variant="dark" showSlogan={false} />
             </button>
 
-            <nav aria-label="Navegação principal" className="hidden items-center gap-4 xl:flex 2xl:gap-5">
+            <nav
+              aria-label="Navegação principal"
+              className="hidden items-center gap-3 xl:flex 2xl:gap-4"
+            >
               {links.map(navLink)}
               {!user && (
                 <button
@@ -134,7 +140,7 @@ export default function Header() {
 
             <button
               type="button"
-              className="rounded-lg p-2 text-zinc-200 hover:bg-zinc-800 xl:hidden"
+              className="rounded-lg p-2 text-zinc-200 transition hover:bg-zinc-800 hover:text-white xl:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={mobileOpen}
@@ -154,7 +160,7 @@ export default function Header() {
                     <button
                       type="button"
                       onClick={() => goTo({ name: 'dashboard' })}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
                     >
                       <LayoutDashboard size={17} /> Painel
                     </button>
@@ -164,7 +170,7 @@ export default function Header() {
                         void signOut();
                         setMobileOpen(false);
                       }}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
                     >
                       <LogOut size={17} /> Sair
                     </button>
@@ -174,21 +180,21 @@ export default function Header() {
                     <button
                       type="button"
                       onClick={() => openAuth('signin', 'professional')}
-                      className="inline-flex w-full items-center justify-center rounded-full border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
+                      className="inline-flex w-full items-center justify-center rounded-full border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
                     >
                       Entrar
                     </button>
                     <button
                       type="button"
                       onClick={() => openAuth('signup', 'professional')}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D95D24] px-4 py-3 text-sm font-semibold text-white"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D95D24] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#C24E1B]"
                     >
                       <Users size={17} /> Sou Profissional
                     </button>
                     <button
                       type="button"
                       onClick={() => openAuth('signup', 'client')}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-zinc-700 bg-zinc-800 px-4 py-3 text-sm font-semibold text-white"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-zinc-700 bg-zinc-800 px-4 py-3 text-sm font-semibold text-white transition hover:bg-zinc-700"
                     >
                       <Briefcase size={17} /> Contratar
                     </button>
