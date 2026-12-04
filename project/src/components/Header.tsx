@@ -3,7 +3,6 @@ import { Briefcase, LayoutDashboard, LogOut, Menu, Users, X } from 'lucide-react
 import { useAuth } from '@/lib/auth';
 import { useNav, type Page } from '@/lib/nav';
 import type { UserType } from '@/lib/types';
-import Logo from './Logo';
 import TopBrandBanner from './TopBrandBanner';
 import AuthModal from './AuthModal';
 
@@ -71,7 +70,6 @@ export default function Header() {
     <>
       <header className="sticky top-0 z-40">
         <style>{`
-          /* Etap 1 : defileman gòch -> dwat ANLÈ meni nwa a (0% - 50%) */
           @keyframes ocoSloganAboveLoop {
             0% {
               opacity: 1;
@@ -87,7 +85,6 @@ export default function Header() {
             }
           }
 
-          /* Etap 2 : defileman gòch -> dwat ANBA meni nwa a (50% - 100%) */
           @keyframes ocoSloganBelowLoop {
             0%, 49.9% {
               opacity: 0;
@@ -103,7 +100,6 @@ export default function Header() {
             }
           }
 
-          /* Vitès redwi a 24s pou l pase pi dousman */
           .oco-slogan-above {
             animation: ocoSloganAboveLoop 24s linear infinite;
           }
@@ -113,10 +109,10 @@ export default function Header() {
           }
         `}</style>
 
-        {/* 1. Banyè siperyè Midnight Navy tout anlè */}
+        {/* 1. Bannière supérieure Midnight Navy tout en haut */}
         <TopBrandBanner onNavigateHome={() => goTo({ name: 'home' })} />
 
-        {/* Ti bann animasyon ANLÈ meni nwa a (Etap 1) */}
+        {/* Bande d'animation du slogan AU-DESSUS du menu noir */}
         <div
           aria-hidden="true"
           className="relative h-5 w-full overflow-hidden border-b border-zinc-800/80 bg-zinc-950 text-[11px] font-medium tracking-wide text-zinc-300"
@@ -126,21 +122,12 @@ export default function Header() {
           </span>
         </div>
 
-        {/* 2. Ba navigasyon Dark Charcoal (bg-zinc-900) */}
+        {/* 2. Barre de navigation Dark Charcoal (sans logo ni nom en double) */}
         <div className="border-b border-zinc-800 bg-zinc-900/95 text-white shadow-md backdrop-blur-md">
-          <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
-            <button
-              type="button"
-              onClick={() => goTo({ name: 'home' })}
-              className="shrink-0"
-              aria-label="OneClickObra - Início"
-            >
-              <Logo size="sm" variant="dark" showSlogan={false} />
-            </button>
-
+          <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
             <nav
               aria-label="Navegação principal"
-              className="hidden items-center gap-3 xl:flex 2xl:gap-4"
+              className="hidden flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-7"
             >
               {links.map(navLink)}
               {!user && (
@@ -155,20 +142,20 @@ export default function Header() {
               )}
             </nav>
 
-            <div className="hidden shrink-0 items-center gap-2 xl:flex">
+            <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
               {user ? (
                 <>
                   <button
                     type="button"
                     onClick={() => goTo({ name: 'dashboard' })}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
                   >
                     <LayoutDashboard size={17} /> Painel
                   </button>
                   <button
                     type="button"
                     onClick={() => void signOut()}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
                   >
                     <LogOut size={17} /> Sair
                   </button>
@@ -178,14 +165,14 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={() => openAuth('signup', 'professional')}
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#D95D24] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#C24E1B]"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EA580C] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#C2410C]"
                   >
                     <Users size={16} /> Sou Profissional
                   </button>
                   <button
                     type="button"
                     onClick={() => openAuth('signup', 'client')}
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-700"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-700"
                   >
                     <Briefcase size={16} /> Contratar
                   </button>
@@ -193,15 +180,20 @@ export default function Header() {
               )}
             </div>
 
-            <button
-              type="button"
-              className="rounded-lg p-2 text-zinc-200 transition hover:bg-zinc-800 hover:text-white xl:hidden"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            <div className="flex w-full items-center justify-between xl:hidden">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                Menu
+              </span>
+              <button
+                type="button"
+                className="rounded-lg p-2 text-zinc-200 transition hover:bg-zinc-800 hover:text-white"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+                aria-expanded={mobileOpen}
+              >
+                {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
           </div>
 
           {mobileOpen && (
@@ -242,7 +234,7 @@ export default function Header() {
                     <button
                       type="button"
                       onClick={() => openAuth('signup', 'professional')}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D95D24] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#C24E1B]"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#EA580C] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#C2410C]"
                     >
                       <Users size={17} /> Sou Profissional
                     </button>
@@ -260,7 +252,7 @@ export default function Header() {
           )}
         </div>
 
-        {/* Ti bann animasyon ANBA meni nwa a (Etap 2) */}
+        {/* Bande d'animation du slogan EN DESSOUS du menu noir */}
         <div
           role="marquee"
           aria-label={SLOGAN}

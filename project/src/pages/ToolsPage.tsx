@@ -1,681 +1,583 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Calculator, ClipboardList, Copy, Plus, Printer, Ruler, Trash2, Wrench } from 'lucide-react';
-import ServicePriceReference from '@/components/ServicePriceReference';
+import React, { useState } from 'react';
+import {
+  Calculator,
+  CheckSquare,
+  Crown,
+  ExternalLink,
+  FileSpreadsheet,
+  NotebookPen,
+  Plus,
+  Printer,
+  Sparkles,
+  Trash2,
+} from 'lucide-react';
 import PageHero from '@/components/PageHero';
-import RecommendedTools from '@/components/RecommendedTools';
 
-type ToolTab = 'budget' | 'diary' | 'materials';
-interface BudgetLine { id: string; description: string; quantity: string; unitPrice: string }
-interface DiaryNote { date: string; text: string }
-interface DiaryProject { id: string; name: string; stages: boolean[]; notes: DiaryNote[] }
+// Remplacez par votre futur lien Kiwify / Mercado Pago / Pix :
+const PRO_CHECKOUT_URL = '';
 
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+interface QuoteItem {
+  id: string;
+  stage: string;
+  description: string;
+  quantity: number;
+  unit: string;
+  unitPrice: number;
+}
 
-const stages = ['Fundação', 'Alvenaria', 'Elétrica / Hidráulica', 'Acabamento'];
-const diaryStorageKey = 'OneClickObra:diario-obras';
+interface ChecklistTask {
+  id: string;
+  phase: string;
+  label: string;
+  done: boolean;
+}
 
-const tabs: { id: ToolTab; label: string; icon: typeof Calculator }[] = [
-  { id: 'budget', label: 'Gerador de Orçamento', icon: ClipboardList },
-  { id: 'diary', label: 'Diário de Obra', icon: Wrench },
-  { id: 'materials', label: 'Calculadora de Materiais', icon: Calculator },
-];
-
-const toolHighlights: { id: ToolTab; title: string; detail: string; image: string }[] = [
+const TOOL_CARDS = [
   {
-    id: 'materials',
+    id: 'calc' as const,
     title: 'Calculadora de Materiais',
-    detail: 'Tenha uma estimativa inicial para sua obra.',
-    image: 'https://unsplash.com',
+    badge: 'Cálculo rápido',
+    description:
+      'Estime tijolos, cimento, areia, argamassa e piso por m² com margem de segurança.',
+    image:
+      'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80',
+    alt: 'Ferramentas e medição técnica em obra',
+    icon: Calculator,
   },
   {
-    id: 'budget',
+    id: 'quote' as const,
     title: 'Guia de Orçamento',
-    detail: 'Organize serviços, quantidades e valores.',
-    image: 'https://unsplash.com',
+    badge: 'Proposta PDF',
+    description:
+      'Monte orçamentos profissionais por etapa com valores unitários, totais automáticos e impressão.',
+    image:
+      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80',
+    alt: 'Plantas arquitetônicas e planejamento financeiro da obra',
+    icon: FileSpreadsheet,
   },
   {
-    id: 'diary',
+    id: 'checklist' as const,
     title: 'Checklist de Etapas',
-    detail: 'Acompanhe o progresso e anote o dia a dia.',
-    image: 'https://unsplash.com',
+    badge: 'Controle de obra',
+    description:
+      'Acompanhe fundação, alvenaria, instalações e acabamento sem esquecer nenhum item.',
+    image:
+      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80',
+    alt: 'Acompanhamento de etapas da construção civil',
+    icon: CheckSquare,
   },
 ];
 
 export default function ToolsPage() {
-  const [activeTab, setActiveTab] = useState<ToolTab>('budget');
-  const [budgetTitle, setBudgetTitle] = useState('');
-  const [client, setClient] = useState('');
-  const [warranty, setWarranty] = useState('90 dias');
-  const [lines, setLines] = useState<BudgetLine[]>([
-    { id: crypto.randomUUID(), description: '', quantity: '1', unitPrice: '' },
+  const [activeTab, setActiveTab] = useState<'calc' | 'quote' | 'checklist'>('quote');
+
+  // 1. Calculadora de Materiais
+  const [areaM2, setAreaM2] = useState<number>(45);
+  const [wastePercent, setWastePercent] = useState<number>(10);
+  const effectiveArea = areaM2 * (1 + wastePercent / 100);
+  const bricksEstimate = Math.ceil(effectiveArea * 25);
+  const cementBagsEstimate = Math.ceil(effectiveArea * 0.35);
+  const sandM3Estimate = (effectiveArea * 0.045).toFixed(2);
+  const mortarBagsEstimate = Math.ceil(effectiveArea * 0.25);
+
+  // 2. Gerador de Orçamento Profissional
+  const [clientName, setClientName] = useState('Residencial Vila Nova');
+  const [professionalName, setProfessionalName] = useState('Eng. Carlos Mendes');
+  const [items, setItems] = useState<QuoteItem[]>([
+    {
+      id: '1',
+      stage: 'Alvenaria e Reboco',
+      description: 'Levantamento de parede em bloco cerâmico e chapisco/reboco',
+      quantity: 45,
+      unit: 'm²',
+      unitPrice: 95,
+    },
+    {
+      id: '2',
+      stage: 'Revestimento e Piso',
+      description: 'Assentamento de porcelanato retificado com rejunte',
+      quantity: 45,
+      unit: 'm²',
+      unitPrice: 75,
+    },
   ]);
-  const total = lines.reduce(
-    (sum, line) => sum + (Number(line.quantity) || 0) * (Number(line.unitPrice) || 0),
+
+  const addStage = () => {
+    setItems((prev) => [
+      ...prev,
+      {
+        id: String(Date.now()),
+        stage: `Etapa ${prev.length + 1}`,
+        description: 'Descrição do serviço ou material',
+        quantity: 1,
+        unit: 'un',
+        unitPrice: 0,
+      },
+    ]);
+  };
+
+  const updateItem = <K extends keyof QuoteItem>(
+    id: string,
+    field: K,
+    value: QuoteItem[K]
+  ) => {
+    setItems((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, [field]: value } : item))
+    );
+  };
+
+  const removeItem = (id: string) => {
+    setItems((prev) => (prev.length > 1 ? prev.filter((item) => item.id !== id) : prev));
+  };
+
+  const totalQuote = items.reduce(
+    (sum, item) => sum + Number(item.quantity || 0) * Number(item.unitPrice || 0),
     0
   );
 
-  const [projects, setProjects] = useState<DiaryProject[]>([]);
-  const [projectName, setProjectName] = useState('');
-  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
-  const [error, setError] = useState('');
-  const [successMsg, setSuccessMsg] = useState('');
+  // 3. Checklist & Diário de Obra
+  const [tasks, setTasks] = useState<ChecklistTask[]>([
+    { id: 't1', phase: 'Fundação', label: 'Conferência de gabarito, nível e ferragem', done: true },
+    { id: 't2', phase: 'Alvenaria', label: 'Prumo, esquadro e vergas nas aberturas', done: true },
+    { id: 't3', phase: 'Instalações', label: 'Teste de pressão hidráulica antes do reboco', done: false },
+    { id: 't4', phase: 'Acabamento', label: 'Impermeabilização de áreas molhadas', done: false },
+  ]);
+  const [diaryNote, setDiaryNote] = useState(
+    'Equipe completa em obra. Concretagem da viga baldrame concluída dentro do prazo.'
+  );
+  const [proModalOpen, setProModalOpen] = useState(false);
 
-  const [width, setWidth] = useState('');
-  const [height, setHeight] = useState('');
-  const area = useMemo(() => (Number(width) || 0) * (Number(height) || 0), [width, height]);
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(diaryStorageKey);
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        if (Array.isArray(parsed)) setProjects(parsed as DiaryProject[]);
-      }
-    } catch (storageError) {
-      console.error('Não foi possível carregar o diário de obra salvo:', storageError);
-      setError('Não foi possível ler o diário salvo neste navegador.');
+  const toggleTask = (id: string) => {
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+  };
+
+  const handleProClick = () => {
+    if (PRO_CHECKOUT_URL) {
+      window.open(PRO_CHECKOUT_URL, '_blank', 'noopener,noreferrer');
+    } else {
+      setProModalOpen(true);
     }
-  }, []);
-
-  const persistProjects = (next: DiaryProject[]) => {
-    try {
-      localStorage.setItem(diaryStorageKey, JSON.stringify(next));
-      setProjects(next);
-      setError('');
-    } catch (storageError) {
-      console.error('Não foi possível salvar o diário de obra:', storageError);
-      setError('Não foi possível salvar. Verifique o espaço disponível no navegador.');
-    }
-  };
-
-  const addProject = (event: React.FormEvent) => {
-    event.preventDefault();
-    const name = projectName.trim();
-    if (!name) return;
-    persistProjects([
-      { id: crypto.randomUUID(), name, stages: stages.map(() => false), notes: [] },
-      ...projects,
-    ]);
-    setProjectName('');
-  };
-
-  const toggleStage = (project: DiaryProject, stageIndex: number) => {
-    persistProjects(
-      projects.map((item) =>
-        item.id === project.id
-          ? {
-              ...item,
-              stages: item.stages.map((done, index) => (index === stageIndex ? !done : done)),
-            }
-          : item
-      )
-    );
-  };
-
-  const addNote = (project: DiaryProject) => {
-    const text = (noteDrafts[project.id] || '').trim();
-    if (!text) return;
-    persistProjects(
-      projects.map((item) =>
-        item.id === project.id
-          ? {
-              ...item,
-              notes: [{ date: new Date().toLocaleDateString('pt-BR'), text }, ...item.notes],
-            }
-          : item
-      )
-    );
-    setNoteDrafts((prev) => ({ ...prev, [project.id]: '' }));
-  };
-
-  const copyBudget = async () => {
-    setError('');
-    setSuccessMsg('');
-    const summary = [
-      `*ORÇAMENTO OneClickObra*`,
-      budgetTitle && `Serviço: ${budgetTitle}`,
-      client && `Cliente: ${client}`,
-      ...lines
-        .filter((line) => line.description.trim())
-        .map(
-          (line) =>
-            `• ${line.description}: ${line.quantity} x ${formatCurrency(
-              Number(line.unitPrice) || 0
-            )} = ${formatCurrency((Number(line.quantity) || 0) * (Number(line.unitPrice) || 0))}`
-        ),
-      `*Total: ${formatCurrency(total)}*`,
-      `Garantia: ${warranty}`,
-      'Valores sujeitos à confirmação após visita técnica.',
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    try {
-      await navigator.clipboard.writeText(summary);
-      setSuccessMsg('Orçamento copiado. Cole no WhatsApp para compartilhar.');
-    } catch (copyError) {
-      console.error('Não foi possível copiar o orçamento:', copyError);
-      setError('Não foi possível copiar automaticamente. Selecione e copie o orçamento impresso.');
-    }
-  };
-
-  const clearAlerts = () => {
-    setError('');
-    setSuccessMsg('');
   };
 
   return (
-    <div className="min-h-screen animate-fade-in bg-[#F7F5F0]">
+    <div className="min-h-screen bg-[#FAF7F2] text-slate-900">
       <PageHero
-        pageLabel="Ferramentas"
-        eyebrow="Ferramentas da obra"
-        icon={Wrench}
-        title="Planeje, acompanhe e calcule."
-        description="Recursos gratuitos para organizar o dia a dia da construção."
-        actions={
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('budget');
-              document
-                .getElementById('tools-tabs')
-                ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D95D24] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#C24E1B]"
-          >
-            Conhecer ferramentas <ArrowRight size={17} />
-          </button>
-        }
-        visual={
-          <div className="flex h-[280px] flex-col justify-between bg-gradient-to-br from-[#07193D] via-[#0B2863] to-[#1D4ED8] p-6 text-white sm:h-[320px] sm:p-8">
-            <div>
-              <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold">
-                Planejamento inteligente
-              </span>
-              <h2 className="mt-4 max-w-xs text-2xl font-bold">
-                Sua obra, organizada em cada etapa.
-              </h2>
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              {tabs.map(({ id, label, icon: Icon }) => (
-                <div
-                  key={id}
-                  className="rounded-2xl border border-white/15 bg-white/10 p-3 text-center backdrop-blur"
-                >
-                  <Icon className="mx-auto text-blue-100" size={22} />
-                  <span className="mt-2 block text-[10px] font-semibold leading-tight sm:text-xs">
-                    {label}
+        section="tools"
+        badge="Ferramentas & Gestão"
+        title="Ferramentas práticas para planejar, calcular e orçar sua obra"
+        subtitle="Calcule materiais por m², monte orçamentos profissionais prontos para envio e acompanhe cada etapa do canteiro."
+      />
+
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        {/* 3 Cartes supérieures avec images réelles et fiables */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {TOOL_CARDS.map((card) => {
+            const Icon = card.icon;
+            const selected = activeTab === card.id;
+            return (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => setActiveTab(card.id)}
+                className={`group overflow-hidden rounded-2xl border text-left transition-all duration-200 ${
+                  selected
+                    ? 'border-[#EA580C] bg-[#FFFDF9] shadow-lg ring-2 ring-[#EA580C]/20'
+                    : 'border-stone-200/90 bg-[#FFFDF9] shadow-sm hover:-translate-y-1 hover:border-[#EA580C]/60 hover:shadow-md'
+                }`}
+              >
+                <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                  <img
+                    src={card.image}
+                    alt={card.alt}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-slate-900/85 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
+                    {card.badge}
                   </span>
                 </div>
-              ))}
-            </div>
-          </div>
-        }
-      />
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <section className="mb-8 grid gap-4 md:grid-cols-3" aria-label="Ferramentas rápidas">
-          {toolHighlights.map((tool, index) => (
-            <button
-              key={tool.id}
-              type="button"
-              onClick={() => {
-                setActiveTab(tool.id);
-                clearAlerts();
-              }}
-              className="group relative isolate flex min-h-48 flex-col justify-end overflow-hidden rounded-2xl p-5 text-left text-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-safe:animate-slide-up"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <img
-                src={tool.image}
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-              <span className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/95 via-navy-950/40 to-transparent" />
-              <span className="font-display text-lg font-bold">{tool.title}</span>
-              <span className="mt-1 text-sm text-white/75">{tool.detail}</span>
-            </button>
-          ))}
-        </section>
 
-        <div
-          id="tools-tabs"
-          role="tablist"
-          aria-label="Ferramentas da obra"
-          className="mb-7 flex flex-wrap gap-2"
-        >
-          {tabs.map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              role="tab"
-              aria-selected={activeTab === id}
-              onClick={() => {
-                setActiveTab(id);
-                clearAlerts();
-              }}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                activeTab === id
-                  ? 'bg-[#0B2863] text-white shadow'
-                  : 'border border-blue-100 bg-white text-stone-700 hover:border-blue-300'
-              }`}
-            >
-              <Icon size={17} />
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {error && (
-          <p role="alert" className="mb-5 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">
-            {error}
-          </p>
-        )}
-        {successMsg && (
-          <p role="status" className="mb-5 rounded-xl bg-green-50 p-3 text-sm text-green-800">
-            {successMsg}
-          </p>
-        )}
-
-        {activeTab === 'budget' && (
-          <>
-            <section className="print-area rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                <div>
-                  <p className="text-sm font-bold uppercase tracking-wider text-orange-600">
-                    OneClickObra · orçamento
-                  </p>
-                  <h2 className="mt-1 font-display text-2xl font-bold text-navy-900">
-                    Gerador de Orçamento Profissional
-                  </h2>
-                  <p className="mt-2 text-sm text-slate-600">
-                    Preencha os serviços e compartilhe uma estimativa organizada com seu cliente.
+                <div className="p-5">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-xl transition ${
+                        selected
+                          ? 'bg-[#EA580C] text-white'
+                          : 'bg-orange-100/80 text-[#EA580C] group-hover:bg-[#EA580C] group-hover:text-white'
+                      }`}
+                    >
+                      <Icon size={18} />
+                    </span>
+                    <h2 className="text-base font-bold text-slate-900">{card.title}</h2>
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    {card.description}
                   </p>
                 </div>
-                <div className="flex gap-2 print:hidden">
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Zone interactive principale */}
+        <div className="mt-10 rounded-2xl border border-stone-200/90 bg-[#FFFDF9] p-6 shadow-sm sm:p-8">
+          {activeTab === 'calc' && (
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 pb-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+                    Calculadora de Materiais
+                  </span>
+                  <h3 className="mt-1 text-xl font-extrabold text-slate-900">
+                    Estimativa Rápida por Área (m²)
+                  </h3>
+                </div>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wide text-slate-700">
+                    Área da obra ou parede (m²)
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={areaM2}
+                    onChange={(e) => setAreaM2(Math.max(1, Number(e.target.value)))}
+                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#EA580C] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wide text-slate-700">
+                    Margem de perda (%)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={30}
+                    value={wastePercent}
+                    onChange={(e) => setWastePercent(Math.max(0, Number(e.target.value)))}
+                    className="mt-2 w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#EA580C] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <div className="rounded-xl border border-stone-200/80 bg-[#FAF7F2] p-4">
+                  <p className="text-xs font-medium text-slate-500">Blocos / Tijolos</p>
+                  <p className="mt-1 text-2xl font-extrabold text-slate-900">
+                    {bricksEstimate} <span className="text-xs font-semibold">un</span>
+                  </p>
+                </div>
+                <div className="rounded-xl border border-stone-200/80 bg-[#FAF7F2] p-4">
+                  <p className="text-xs font-medium text-slate-500">Cimento (50kg)</p>
+                  <p className="mt-1 text-2xl font-extrabold text-slate-900">
+                    {cementBagsEstimate} <span className="text-xs font-semibold">sacos</span>
+                  </p>
+                </div>
+                <div className="rounded-xl border border-stone-200/80 bg-[#FAF7F2] p-4">
+                  <p className="text-xs font-medium text-slate-500">Areia Média</p>
+                  <p className="mt-1 text-2xl font-extrabold text-slate-900">
+                    {sandM3Estimate} <span className="text-xs font-semibold">m³</span>
+                  </p>
+                </div>
+                <div className="rounded-xl border border-stone-200/80 bg-[#FAF7F2] p-4">
+                  <p className="text-xs font-medium text-slate-500">Argamassa (20kg)</p>
+                  <p className="mt-1 text-2xl font-extrabold text-slate-900">
+                    {mortarBagsEstimate} <span className="text-xs font-semibold">sacos</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'quote' && (
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200/80 pb-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+                    Guia de Orçamento
+                  </span>
+                  <h3 className="mt-1 text-xl font-extrabold text-slate-900">
+                    Gerador de Orçamento Profissional
+                  </h3>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {/* Bouton unique et propre "+ Adicionar etapa" */}
                   <button
                     type="button"
-                    onClick={() => void copyBudget()}
-                    className="btn-outline !px-3"
+                    onClick={addStage}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C2410C] sm:text-sm"
                   >
-                    <Copy size={16} /> Copiar
+                    <Plus size={16} />
+                    <span>Adicionar etapa</span>
                   </button>
+
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="btn-primary !px-3"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-slate-800 transition hover:bg-[#F3EDE2] sm:text-sm"
                   >
-                    <Printer size={16} /> Imprimir / PDF
+                    <Printer size={15} />
+                    <span>Imprimir / PDF</span>
                   </button>
                 </div>
               </div>
 
-              <div className="hidden print:block">
-                <p className="mt-5 text-sm">
-                  Serviço / obra: {budgetTitle || 'Não informado'}
-                  <br />
-                  Cliente: {client || 'Não informado'}
-                </p>
-              </div>
-
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 print:hidden">
-                <label className="text-sm font-medium text-navy-700">
-                  Serviço / obra
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600">
+                    Cliente / Obra
+                  </label>
                   <input
-                    value={budgetTitle}
-                    onChange={(event) => setBudgetTitle(event.target.value)}
-                    className="input-field mt-1"
-                    placeholder="Ex.: Reforma residencial"
+                    type="text"
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3.5 py-2 text-sm text-slate-900 focus:border-[#EA580C] focus:outline-none"
                   />
-                </label>
-                <label className="text-sm font-medium text-navy-700">
-                  Cliente
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600">
+                    Profissional / Empresa
+                  </label>
                   <input
-                    value={client}
-                    onChange={(event) => setClient(event.target.value)}
-                    className="input-field mt-1"
-                    placeholder="Nome do cliente"
+                    type="text"
+                    value={professionalName}
+                    onChange={(e) => setProfessionalName(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3.5 py-2 text-sm text-slate-900 focus:border-[#EA580C] focus:outline-none"
                   />
-                </label>
-              </div>
-
-              <div className="mt-6 overflow-x-auto">
-                <table className="w-full min-w-[560px] text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                      <th className="py-3 pr-3">Etapa / serviço</th>
-                      <th className="w-24 py-3 pr-3">Qtd.</th>
-                      <th className="w-36 py-3 pr-3">Valor unitário</th>
-                      <th className="w-36 py-3 text-right">Subtotal</th>
-                      <th className="w-12 print:hidden" />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {lines.map((line) => (
-                      <tr key={line.id} className="border-b border-slate-100">
-                        <td className="py-2 pr-3">
-                          <input
-                            aria-label="Descrição do serviço"
-                            value={line.description}
-                            onChange={(event) =>
-                              setLines(
-                                lines.map((item) =>
-                                  item.id === line.id
-                                    ? { ...item, description: event.target.value }
-                                    : item
-                                )
-                              )
-                            }
-                            className="input-field"
-                            placeholder="Ex.: Preparação e pintura"
-                          />
-                        </td>
-                        <td className="py-2 pr-3">
-                          <input
-                            aria-label="Quantidade"
-                            type="number"
-                            min="0"
-                            step="0.01"
-                            value={line.quantity}
-                            onChange={(event) =>
-                              setLines(
-                                lines.map((item) =>
-                                  item.id === line.id
-                                    ? { ...item, quantity: event.target.value }
-                                    : item
-                                )
-                              )
-                            }
-                            className="input-field"
-                          />
-                        </td>
-                        <td className="py-2 pr-3">
-                          <input
-                            aria-label="Valor unitário"
-                            type="number"
-                            min="0"
-                            step="0.01"
-                            value={line.unitPrice}
-                            onChange={(event) =>
-                              setLines(
-                                lines.map((item) =>
-                                  item.id === line.id
-                                    ? { ...item, unitPrice: event.target.value }
-                                    : item
-                                )
-                              )
-                            }
-                            className="input-field"
-                            placeholder="0,00"
-                          />
-                        </td>
-                        <td className="py-2 text-right font-semibold">
-                          {formatCurrency(
-                            (Number(line.quantity) || 0) * (Number(line.unitPrice) || 0)
-                          )}
-                        </td>
-                        <td className="py-2 text-right print:hidden">
-                          <button
-                            type="button"
-                            aria-label="Remover etapa"
-                            onClick={() =>
-                              setLines(lines.filter((item) => item.id !== line.id))
-                            }
-                            className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
-                          >
-                            <Trash2 size={16} />
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setLines([
-                    ...lines,
-                    { id: crypto.randomUUID(), description: '', quantity: '1', unitPrice: '' },
-                  ])
-                }
-                className="btn-outline mt-3 !py-2 print:hidden"
-              >
-                <Plus size={16} /> Adicionar etapa
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setLines([
-                    ...lines,
-                    { id: crypto.randomUUID(), description: '', quantity: '1', unitPrice: '' },
-                  ])
-                }
-                className="btn-outline mt-3 !py-2 print:hidden"
-              >
-                <Plus size={16} /> Adicionar etapa
-              </button>
-
-              <div className="mt-6 grid gap-5 border-t border-slate-200 pt-5 sm:grid-cols-2">
-                <label className="text-sm font-medium text-navy-700 print:hidden">
-                  Garantia
-                  <select
-                    value={warranty}
-                    onChange={(event) => setWarranty(event.target.value)}
-                    className="input-field mt-1"
-                  >
-                    <option>30 dias</option>
-                    <option>90 dias</option>
-                    <option>6 meses</option>
-                    <option>1 ano</option>
-                  </select>
-                </label>
-                <p className="text-sm text-slate-600">
-                  Garantia: <strong>{warranty}</strong>
-                  <br />
-                  Orçamento sujeito à confirmação de escopo e visita técnica.
-                </p>
-                <div className="flex justify-end sm:col-span-2">
-                  <p className="text-right text-lg font-bold text-navy-900">
-                    Total estimado{' '}
-                    <span className="ml-3 text-2xl text-orange-600">{formatCurrency(total)}</span>
-                  </p>
                 </div>
               </div>
-            </section>
-            <RecommendedTools />
-          </>
-        )}
-        {activeTab === 'diary' && (
-          <section className="space-y-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-              <h2 className="font-display text-2xl font-bold text-navy-900">Diário de Obra</h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Acompanhe etapas, progresso e observações. Os registros ficam salvos neste navegador.
-              </p>
-              <form onSubmit={addProject} className="mt-5 flex flex-col gap-3 sm:flex-row">
-                <input
-                  required
-                  value={projectName}
-                  onChange={(event) => setProjectName(event.target.value)}
-                  className="input-field"
-                  placeholder="Nome da obra ou projeto"
-                />
-                <button type="submit" className="btn-primary shrink-0">
-                  <Plus size={17} /> Nova obra
-                </button>
-              </form>
-            </div>
 
-            {projects.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-                Adicione uma obra para começar seu diário.
-              </div>
-            ) : (
-              projects.map((project) => {
-                const progress = (project.stages.filter(Boolean).length / stages.length) * 100;
-                return (
-                  <article
-                    key={project.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <h3 className="font-display text-xl font-bold text-navy-900">
-                          {project.name}
-                        </h3>
-                        <p className="mt-1 text-sm text-slate-500">
-                          Etapas concluídas: {project.stages.filter(Boolean).length} de{' '}
-                          {stages.length}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        aria-label={`Excluir ${project.name}`}
-                        onClick={() =>
-                          persistProjects(projects.filter((item) => item.id !== project.id))
-                        }
-                        className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
-                      >
-                        <Trash2 size={17} />
-                      </button>
-                    </div>
-
-                    <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-slate-100">
-                      <div
-                        className="h-full rounded-full bg-orange-500 transition-all"
-                        style={{ width: `${progress}%` }}
-                      />
-                    </div>
-                    <p className="mt-1 text-right text-xs font-bold text-orange-600">
-                      {progress}% concluído
-                    </p>
-
-                    <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                      {stages.map((stage, index) => (
-                        <label
-                          key={stage}
-                          className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-100 p-3 text-sm text-slate-700"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={project.stages[index] ?? false}
-                            onChange={() => toggleStage(project, index)}
-                            className="h-4 w-4 accent-orange-500"
-                          />
-                          {stage}
+              <div className="mt-6 space-y-3">
+                {items.map((item) => {
+                  const rowTotal = Number(item.quantity || 0) * Number(item.unitPrice || 0);
+                  return (
+                    <div
+                      key={item.id}
+                      className="grid grid-cols-1 items-end gap-3 rounded-xl border border-stone-200/90 bg-[#FAF7F2] p-4 lg:grid-cols-12"
+                    >
+                      <div className="lg:col-span-3">
+                        <label className="block text-[11px] font-semibold text-slate-500">
+                          Etapa
                         </label>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 border-t border-slate-100 pt-4">
-                      <h4 className="font-semibold text-navy-800">Notas diárias</h4>
-                      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                         <input
-                          value={noteDrafts[project.id] || ''}
-                          onChange={(event) =>
-                            setNoteDrafts((prev) => ({
-                              ...prev,
-                              [project.id]: event.target.value,
-                            }))
-                          }
-                          className="input-field"
-                          placeholder="Registro de hoje..."
+                          type="text"
+                          value={item.stage}
+                          onChange={(e) => updateItem(item.id, 'stage', e.target.value)}
+                          className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3 py-1.5 text-sm font-semibold text-slate-900"
                         />
+                      </div>
+
+                      <div className="lg:col-span-4">
+                        <label className="block text-[11px] font-semibold text-slate-500">
+                          Descrição
+                        </label>
+                        <input
+                          type="text"
+                          value={item.description}
+                          onChange={(e) => updateItem(item.id, 'description', e.target.value)}
+                          className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-3 py-1.5 text-sm text-slate-800"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 lg:col-span-4">
+                        <div>
+                          <label className="block text-[11px] font-semibold text-slate-500">
+                            Qtd
+                          </label>
+                          <input
+                            type="number"
+                            min={0}
+                            value={item.quantity}
+                            onChange={(e) =>
+                              updateItem(item.id, 'quantity', Number(e.target.value))
+                            }
+                            className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-2.5 py-1.5 text-sm text-slate-900"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-semibold text-slate-500">
+                            Unid.
+                          </label>
+                          <input
+                            type="text"
+                            value={item.unit}
+                            onChange={(e) => updateItem(item.id, 'unit', e.target.value)}
+                            className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-2.5 py-1.5 text-sm text-slate-900"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-semibold text-slate-500">
+                            Valor (R$)
+                          </label>
+                          <input
+                            type="number"
+                            min={0}
+                            value={item.unitPrice}
+                            onChange={(e) =>
+                              updateItem(item.id, 'unitPrice', Number(e.target.value))
+                            }
+                            className="mt-1 w-full rounded-lg border border-stone-300 bg-[#FFFDF9] px-2.5 py-1.5 text-sm text-slate-900"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 lg:col-span-1 lg:justify-end">
+                        <span className="text-xs font-bold text-slate-800 lg:hidden">
+                          Subtotal: R$ {rowTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                        </span>
                         <button
                           type="button"
-                          onClick={() => addNote(project)}
-                          className="btn-outline shrink-0"
+                          onClick={() => removeItem(item.id)}
+                          aria-label="Remover etapa"
+                          className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
                         >
-                          Salvar nota
+                          <Trash2 size={16} />
                         </button>
                       </div>
-                      <ul className="mt-3 space-y-2">
-                        {project.notes.map((note, index) => (
-                          <li
-                            key={`${note.date}-${index}`}
-                            className="rounded-lg bg-slate-50 p-3 text-sm"
-                          >
-                            <strong className="mr-2 text-orange-600">{note.date}</strong>
-                            {note.text}
-                          </li>
-                        ))}
-                      </ul>
                     </div>
-                  </article>
-                );
-              })
-            )}
-          </section>
-        )}
+                  );
+                })}
+              </div>
 
-        {activeTab === 'materials' && (
-          <section className="space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-              <div className="flex items-center gap-2">
-                <Ruler className="text-orange-500" size={21} />
-                <h2 className="font-display text-2xl font-bold text-navy-900">
-                  Calculadora de Materiais
-                </h2>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-stone-200 bg-[#F3EDE2] px-5 py-4">
+                <span className="text-sm font-semibold text-slate-700">
+                  Total estimado do orçamento
+                </span>
+                <span className="text-2xl font-extrabold text-slate-900">
+                  R$ {totalQuote.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                </span>
               </div>
-              <p className="mt-2 text-sm text-slate-600">
-                Informe largura e altura/comprimento para obter uma estimativa inicial de área e
-                insumos.
-              </p>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <label className="text-sm font-medium text-navy-700">
-                  Largura (m)
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={width}
-                    onChange={(e) => setWidth(e.target.value)}
-                    className="input-field mt-1"
-                    placeholder="Ex.: 4.5"
-                  />
-                </label>
-                <label className="text-sm font-medium text-navy-700">
-                  Altura / Comprimento (m)
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={height}
-                    onChange={(e) => setHeight(e.target.value)}
-                    className="input-field mt-1"
-                    placeholder="Ex.: 3.0"
-                  />
-                </label>
+            </div>
+          )}
+
+          {activeTab === 'checklist' && (
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+                  Checklist de Etapas
+                </span>
+                <h3 className="mt-1 text-xl font-extrabold text-slate-900">
+                  Conferência Técnica de Obra
+                </h3>
+                <div className="mt-4 space-y-2.5">
+                  {tasks.map((task) => (
+                    <label
+                      key={task.id}
+                      className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FAF7F2] px-4 py-3 transition hover:border-[#EA580C]/50"
+                    >
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="checkbox"
+                          checked={task.done}
+                          onChange={() => toggleTask(task.id)}
+                          className="h-4 w-4 accent-[#EA580C]"
+                        />
+                        <span
+                          className={`text-sm font-medium ${
+                            task.done ? 'text-slate-400 line-through' : 'text-slate-900'
+                          }`}
+                        >
+                          {task.label}
+                        </span>
+                      </div>
+                      <span className="rounded-full bg-[#F3EDE2] px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                        {task.phase}
+                      </span>
+                    </label>
+                  ))}
+                </div>
               </div>
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <p className="text-xs font-semibold uppercase text-slate-500">Área total</p>
-                  <p className="mt-1 text-2xl font-bold text-navy-900">{area.toFixed(2)} m²</p>
-                </div>
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <p className="text-xs font-semibold uppercase text-slate-500">
-                    Tijolos (estimativa)
+
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl border border-stone-200 bg-[#FAF7F2] p-5">
+                  <div className="flex items-center gap-2 text-slate-900">
+                    <NotebookPen size={18} className="text-[#EA580C]" />
+                    <h4 className="text-base font-bold">Diário de Obra</h4>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Registre ocorrências, clima, equipe presente e entregas do dia.
                   </p>
-                  <p className="mt-1 text-2xl font-bold text-orange-600">
-                    {Math.ceil(area * 25)} un.
-                  </p>
-                </div>
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <p className="text-xs font-semibold uppercase text-slate-500">
-                    Tinta (2 demãos)
-                  </p>
-                  <p className="mt-1 text-2xl font-bold text-blue-700">
-                    {(area * 0.25).toFixed(1)} L
-                  </p>
+                  <textarea
+                    rows={5}
+                    value={diaryNote}
+                    onChange={(e) => setDiaryNote(e.target.value)}
+                    className="mt-3 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] p-3 text-sm text-slate-800 focus:border-[#EA580C] focus:outline-none"
+                  />
                 </div>
               </div>
             </div>
-            <ServicePriceReference />
-          </section>
-        )}
+          )}
+
+          {/* Encart OneClickObra PRO prêt à recevoir le lien Pix / Kiwify / Mercado Pago */}
+          <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-orange-300/70 bg-gradient-to-r from-slate-900 via-slate-900 to-zinc-900 p-6 text-white shadow-md sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-[#EA580C]/20 px-3 py-0.5 text-xs font-bold text-[#FB923C]">
+                <Crown size={14} />
+                <span>ONECLICKOBRA PRO</span>
+              </div>
+              <h4 className="text-lg font-extrabold text-white">
+                Orçamentos ilimitados sem marca d&apos;água + sua logo no PDF
+              </h4>
+              <p className="text-xs text-slate-300 sm:text-sm">
+                Destaque suas propostas comerciais, salve modelos recorrentes e envie relatórios
+                personalizados aos seus clientes.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleProClick}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#EA580C] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#C2410C]"
+            >
+              <Sparkles size={16} />
+              <span>Ativar OneClickObra PRO</span>
+              <ExternalLink size={14} />
+            </button>
+          </div>
+        </div>
       </div>
+
+      {/* Modale d'aperçu si PRO_CHECKOUT_URL n'est pas encore renseigné */}
+      {proModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={() => setProModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-stone-200 bg-[#FFFDF9] p-6 text-slate-900 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-[#EA580C]">
+              <Crown size={14} /> OneClickObra PRO
+            </span>
+            <h3 className="mt-3 text-xl font-extrabold text-slate-900">
+              Assinatura Profissional
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Inclui orçamentos ilimitados sem marca d&apos;água, inserção do logotipo da sua
+              empresa no PDF e histórico completo do Diário de Obra.
+            </p>
+            <div className="mt-4 rounded-xl border border-stone-200 bg-[#FAF7F2] p-3.5 text-xs text-slate-600">
+              Configure a constante <code className="font-bold text-slate-900">PRO_CHECKOUT_URL</code>{' '}
+              em <code className="font-bold text-slate-900">ToolsPage.tsx</code> com seu link Pix,
+              Kiwify ou Mercado Pago para abrir o checkout diretamente.
+            </div>
+            <div className="mt-5 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setProModalOpen(false)}
+                className="rounded-full bg-[#EA580C] px-5 py-2 text-sm font-semibold text-white hover:bg-[#C2410C]"
+              >
+                Entendi
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
