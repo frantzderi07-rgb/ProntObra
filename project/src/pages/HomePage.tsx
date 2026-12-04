@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useNav } from '@/lib/nav';
 
-// Ranplase pa import imaj lokal ou a si l nan pwojè w la, pa egzanp :
+// Remplacez par votre import ou URL locale d'origine si souhaité :
 // import salonModerneImg from '@/assets/salon-moderne.jpg';
 const SALON_MODERNE_SRC =
   'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85';
@@ -48,10 +48,10 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900">
-      {/* SEKSYON 1 : AKÈY AN 2 KOLÒN SOU FOND KLÈ */}
+      {/* SECTION 1 : HÉRO EN 2 COLONNES SUR FOND CLAIR */}
       <section className="border-b border-stone-200 bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-16 lg:px-8">
-          {/* Kolòn Gòch */}
+          {/* Colonne de gauche */}
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-semibold text-[#D95D24]">
               <HardHat size={15} className="text-[#D95D24]" />
@@ -86,7 +86,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Kolòn Dwat : Imaj salon modèn + 2 badj flotan */}
+          {/* Colonne de droite : Salon moderne fini + 2 badges flottants */}
           <div className="relative lg:col-span-6">
             <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-xl">
               <img
@@ -95,7 +95,7 @@ export default function HomePage() {
                 className="h-72 w-full object-cover sm:h-96 lg:h-[430px]"
               />
 
-              {/* Badj flotan 1 : Perfis Verificados */}
+              {/* Badge flottant 1 : Perfis Verificados */}
               <div className="absolute left-4 top-5 inline-flex items-center gap-2.5 rounded-xl border border-stone-200/90 bg-white/95 px-3.5 py-2 text-left shadow-md backdrop-blur-sm sm:left-5">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-stone-100 text-stone-800">
                   <ShieldCheck size={16} />
@@ -105,7 +105,7 @@ export default function HomePage() {
                 </span>
               </div>
 
-              {/* Badj flotan 2 : Vagas e Obras Ativas */}
+              {/* Badge flottant 2 : Vagas e Obras Ativas */}
               <div className="absolute right-0 top-24 inline-flex items-center gap-2.5 rounded-l-xl border border-r-0 border-stone-200/90 bg-white/95 px-4 py-2.5 text-left shadow-md backdrop-blur-sm">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-50 text-[#D95D24]">
                   <Briefcase size={16} />
@@ -119,7 +119,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SEKSYON 2 : UMA PLATAFORMA PARA CONSTRUIR JUNTO */}
+      {/* SECTION 2 : UMA PLATAFORMA PARA CONSTRUIR JUNTO */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-widest text-[#D95D24] sm:text-sm">

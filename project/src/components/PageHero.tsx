@@ -1,65 +1,122 @@
 import React from 'react';
-import { OneClickObraMonogramIcon } from './Logo';
+import { useNav } from '@/lib/nav';
 
 export interface PageHeroProps {
   badge?: string;
   title?: string;
   subtitle?: string;
+  section?: string;
+  imageUrl?: string;
+  imageAlt?: string;
   children?: React.ReactNode;
 }
 
-export default function PageHero({ badge, title, subtitle, children }: PageHeroProps) {
+interface SectionVisual {
+  tag: string;
+  alt: string;
+  src: string;
+}
+
+const SECTION_VISUALS: Record<string, SectionVisual> = {
+  professionals: {
+    tag: 'Profissionais',
+    alt: 'Engenheiro e especialista analisando projeto de construção civil',
+    src: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
+  },
+  jobs: {
+    tag: 'Vagas & Obras',
+    alt: 'Andamento de obra moderna com estrutura e acabamento',
+    src: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+  },
+  tools: {
+    tag: 'Ferramentas',
+    alt: 'Plantas arquitetônicas e ferramentas de planejamento de obra',
+    src: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+  },
+  learn: {
+    tag: 'Aprender',
+    alt: 'Guias, normas técnicas e conhecimento aplicado à obra',
+    src: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
+  },
+  community: {
+    tag: 'Comunidade',
+    alt: 'Troca de experiências entre profissionais da construção civil',
+    src: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80',
+  },
+  partners: {
+    tag: 'Parceiros',
+    alt: 'Parceiros e soluções completas para construção e reforma',
+    src: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+  },
+  about: {
+    tag: 'Sobre',
+    alt: 'Arquitetura contemporânea e execução de obra com qualidade',
+    src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+  },
+};
+
+export default function PageHero({
+  badge,
+  title,
+  subtitle,
+  section,
+  imageUrl,
+  imageAlt,
+  children,
+}: PageHeroProps) {
+  const { page } = useNav();
+  const key = (section ?? page.name).toLowerCase();
+  const matchedKey =
+    Object.keys(SECTION_VISUALS).find((k) => key.includes(k)) ?? 'about';
+  const visual = SECTION_VISUALS[matchedKey];
+
+  const resolvedSrc = imageUrl ?? visual.src;
+  const resolvedAlt = imageAlt ?? visual.alt;
+  const resolvedTag = badge ?? visual.tag;
+
   return (
     <section className="relative overflow-hidden border-b border-slate-800 bg-slate-900 text-white">
-      <style>{`
-        @keyframes pageHeroFloat {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-5px);
-          }
-        }
-        .page-hero-house-float {
-          animation: pageHeroFloat 3.4s ease-in-out infinite;
-        }
-      `}</style>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:py-12 lg:px-8">
+        {/* Colonne de gauche : phrases et titres originaux intacts */}
+        <div className="lg:col-span-7">
+          {badge && (
+            <span className="inline-flex items-center rounded-full border border-orange-500/30 bg-[#F97316]/15 px-3.5 py-1 text-xs font-semibold text-[#FB923C]">
+              {badge}
+            </span>
+          )}
 
-      <div className="mx-auto flex max-w-7xl flex-col items-center px-4 py-8 text-center sm:px-6 lg:px-8">
-        <div className="inline-flex items-center gap-3">
-          <span className="page-hero-house-float inline-flex items-center justify-center">
-            <OneClickObraMonogramIcon className="h-11 w-13 sm:h-12 sm:w-14" />
-          </span>
-          <span className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-            <span className="text-white">One</span>
-            <span className="text-[#F97316]">Click</span>
-            <span className="text-white">Obra</span>
-          </span>
+          {title && (
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+              {title}
+            </h1>
+          )}
+
+          {subtitle && (
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              {subtitle}
+            </p>
+          )}
+
+          {children && <div className="mt-5">{children}</div>}
         </div>
 
-        <p className="mt-1.5 text-xs font-medium tracking-wide text-slate-300 sm:text-sm">
-          Quem entende de obra, encontra na OneClickObra
-        </p>
-
-        {badge && (
-          <span className="mt-4 inline-flex items-center rounded-full border border-orange-500/30 bg-[#F97316]/15 px-3.5 py-1 text-xs font-semibold text-[#FB923C]">
-            {badge}
-          </span>
-        )}
-
-        {title && (
-          <h1 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight text-white sm:text-4xl">
-            {title}
-          </h1>
-        )}
-
-        {subtitle && (
-          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            {subtitle}
-          </p>
-        )}
-
-        {children && <div className="mt-5">{children}</div>}
+        {/* Colonne de droite : image stylisée avec cadre arrondi, halo discret et badge discret */}
+        <div className="relative lg:col-span-5">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-2 rounded-3xl bg-[#F97316]/15 blur-xl"
+          />
+          <div className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-800 shadow-xl">
+            <img
+              src={resolvedSrc}
+              alt={resolvedAlt}
+              className="h-48 w-full object-cover sm:h-56 lg:h-60"
+            />
+            <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-slate-900/80 px-3 py-1 text-[11px] font-semibold tracking-wide text-slate-200 backdrop-blur-sm">
+              {resolvedTag}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

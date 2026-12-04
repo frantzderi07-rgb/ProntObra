@@ -7,6 +7,8 @@ import Logo from './Logo';
 import TopBrandBanner from './TopBrandBanner';
 import AuthModal from './AuthModal';
 
+const SLOGAN = 'Quem entende de obra, encontra na OneClickObra';
+
 const links: { label: string; page: Page }[] = [
   { label: 'Início', page: { name: 'home' } },
   { label: 'Profissionais', page: { name: 'professionals' } },
@@ -68,10 +70,62 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-40">
-        {/* 1. Banyè Ble Maren Nwa (bg-slate-900) tout anlè */}
+        <style>{`
+          /* Étape 1 : défilement gauche -> droite AU-DESSUS du menu noir (0% - 50%) */
+          @keyframes ocoSloganAboveLoop {
+            0% {
+              opacity: 1;
+              transform: translateX(-100%);
+            }
+            49.9% {
+              opacity: 1;
+              transform: translateX(100vw);
+            }
+            50%, 100% {
+              opacity: 0;
+              transform: translateX(-100%);
+            }
+          }
+
+          /* Étape 2 : défilement gauche -> droite EN DESSOUS du menu noir (50% - 100%) */
+          @keyframes ocoSloganBelowLoop {
+            0%, 49.9% {
+              opacity: 0;
+              transform: translateX(-100%);
+            }
+            50% {
+              opacity: 1;
+              transform: translateX(-100%);
+            }
+            100% {
+              opacity: 1;
+              transform: translateX(100vw);
+            }
+          }
+
+          .oco-slogan-above {
+            animation: ocoSloganAboveLoop 12s linear infinite;
+          }
+
+          .oco-slogan-below {
+            animation: ocoSloganBelowLoop 12s linear infinite;
+          }
+        `}</style>
+
+        {/* 1. Bannière supérieure Midnight Navy tout en haut */}
         <TopBrandBanner onNavigateHome={() => goTo({ name: 'home' })} />
 
-        {/* 2. Ba meni Chabon (bg-zinc-900) jis anba l */}
+        {/* Fine bande d'animation AU-DESSUS du menu noir (Étape 1) */}
+        <div
+          aria-hidden="true"
+          className="relative h-5 w-full overflow-hidden border-b border-zinc-800/80 bg-zinc-950 text-[11px] font-medium tracking-wide text-zinc-300"
+        >
+          <span className="oco-slogan-above absolute left-0 top-0.5 whitespace-nowrap">
+            {SLOGAN}
+          </span>
+        </div>
+
+        {/* 2. Barre de navigation Dark Charcoal (bg-zinc-900) */}
         <div className="border-b border-zinc-800 bg-zinc-900/95 text-white shadow-md backdrop-blur-md">
           <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
             <button
@@ -203,6 +257,17 @@ export default function Header() {
               </div>
             </div>
           )}
+        </div>
+
+        {/* Fine bande d'animation EN DESSOUS du menu noir (Étape 2) */}
+        <div
+          role="marquee"
+          aria-label={SLOGAN}
+          className="relative h-5 w-full overflow-hidden border-b border-slate-800 bg-zinc-950 text-[11px] font-medium tracking-wide text-zinc-300"
+        >
+          <span className="oco-slogan-below absolute left-0 top-0.5 whitespace-nowrap">
+            {SLOGAN}
+          </span>
         </div>
       </header>
 
