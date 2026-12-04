@@ -1,209 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  :root {
+    --oco-cream: #FAF7F2;
+    --oco-cream-soft: #FFFDF9;
+    --oco-cream-warm: #F3EDE2;
+    --oco-navy: #0F172A;
+    --oco-charcoal: #18181B;
+    --oco-orange: #EA580C;
   }
+
   body {
-    @apply font-sans text-navy-900 antialiased;
-    background-color: #F7F5F0;
-  }
-  h1, h2, h3, h4 {
-    @apply font-display;
+    background-color: #FAF7F2;
+    color: #0F172A;
   }
 }
 
-@keyframes bannerSloganLtr {
-  from { transform: translate3d(-100%, -50%, 0); }
-  to { transform: translate3d(100%, -50%, 0); }
-}
-
-@keyframes brandShimmer {
-  from { transform: translateX(-140%) skewX(-18deg); }
-  to { transform: translateX(440%) skewX(-18deg); }
-}
-
-@keyframes blueprintDrift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(52px, 52px, 0); }
-}
-
-@keyframes logoConstruct {
-  0% { opacity: 0; transform: translateY(-8px) scale(0.82); }
-  65% { opacity: 1; transform: translateY(2px) scale(1.04); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes bannerLogoGlow {
+@keyframes ocoBlueprintDrift {
   0%, 100% {
-    filter: drop-shadow(0 0 5px rgba(29, 78, 216, 0.48)) drop-shadow(0 0 2px rgba(217, 93, 36, 0.35));
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    filter: drop-shadow(0 0 13px rgba(29, 78, 216, 0.75)) drop-shadow(0 0 8px rgba(217, 93, 36, 0.58));
+    transform: translate3d(-1.5%, -1%, 0) scale(1.04);
   }
 }
 
-@keyframes logoWordReveal {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes logoPulse {
-  0%, 88%, 100% { filter: drop-shadow(0 0 0 rgba(29, 78, 216, 0)); }
-  94% { filter: drop-shadow(0 0 5px rgba(29, 78, 216, 0.38)); }
-}
-
-.brand-banner::before {
-  position: absolute;
-  inset: -52px;
-  background-image:
-    linear-gradient(90deg, transparent 49.7%, rgba(96, 165, 250, 0.2) 50%, transparent 50.3%),
-    linear-gradient(0deg, transparent 49.7%, rgba(96, 165, 250, 0.2) 50%, transparent 50.3%);
-  background-size: 52px 52px;
-  content: '';
-  mask-image: linear-gradient(90deg, transparent, black 18%, black 82%, transparent);
-  pointer-events: none;
-  animation: blueprintDrift 40s linear infinite;
-  will-change: transform;
-}
-
-.brand-banner::after {
-  position: absolute;
-  inset-block: -100%;
-  left: 0;
-  width: 20%;
-  background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.3), transparent);
-  animation: brandShimmer 10s ease-in-out infinite;
-  content: '';
-  pointer-events: none;
-  will-change: transform;
-}
-
-.brand-banner-logo .brand-logo-word--first {
-  color: #FFFFFF;
-}
-
-.brand-banner-logo .brand-logo-slogan {
-  display: none;
-}
-
-.brand-banner-slogan-track {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  display: block;
-  width: 100%;
-  animation: bannerSloganLtr 18s linear infinite;
-  will-change: transform;
-}
-
-.brand-banner-slogan-window {
-  position: relative;
-  min-height: 1.25rem;
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-}
-
-.brand-logo-mark {
-  animation: logoConstruct 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both, logoPulse 5s ease-in-out 900ms infinite;
-  transform-origin: center;
-  will-change: transform, opacity;
-}
-
-.brand-banner-logo .brand-logo-mark {
-  animation: logoConstruct 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both, bannerLogoGlow 3.2s ease-in-out 900ms infinite;
-  will-change: transform, filter, opacity;
-}
-
-.brand-logo-word {
-  animation: logoWordReveal 450ms ease-out both;
-}
-
-.brand-logo-word--first {
-  animation-delay: 180ms;
-}
-
-.brand-logo-word--second {
-  animation-delay: 340ms;
-}
-
-.brand-logo-slogan {
-  animation: logoWordReveal 450ms ease-out 500ms both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-banner::after,
-  .brand-banner::before,
-  .brand-logo-mark,
-  .brand-banner-logo .brand-logo-mark,
-  .brand-logo-word,
-  .brand-logo-slogan,
-  .brand-banner-slogan-track {
-    animation: none;
-    will-change: auto;
+@keyframes ocoScanLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
   }
 }
 
-@layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition-all hover:bg-orange-600 hover:shadow-xl hover:shadow-orange-500/30 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
-  }
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#1C1917] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-navy-800/20 transition-all hover:bg-stone-800 hover:shadow-xl active:scale-[0.98] disabled:opacity-50;
-  }
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-800 transition-all hover:border-blue-300 hover:bg-blue-50 active:scale-[0.98];
-  }
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-navy-600 transition-colors hover:bg-navy-50 hover:text-navy-900;
-  }
-  .input-field {
-    @apply w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-navy-900 placeholder-gray-400 transition-colors focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200;
-  }
-  .card {
-    @apply rounded-3xl border border-stone-200/80 bg-white shadow-sm transition-all hover:shadow-lg;
-  }
-  .badge {
-    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
-  }
-  .section-title {
-    @apply font-display text-2xl font-bold text-stone-900 sm:text-3xl;
-  }
+.oco-ambient-motion {
+  animation: ocoBlueprintDrift 14s ease-in-out infinite;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #d9e2ef;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #b3c5df;
-}
-
-@media print {
-  body * {
-    visibility: hidden !important;
-  }
-  .print-area,
-  .print-area * {
-    visibility: visible !important;
-  }
-  .print-area {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    border: 0;
-    box-shadow: none;
-  }
+.oco-ambient-scan {
+  animation: ocoScanLine 6s linear infinite;
 }

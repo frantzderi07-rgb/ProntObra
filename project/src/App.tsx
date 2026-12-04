@@ -53,7 +53,7 @@ function AppContent() {
   const renderPage = () => {
     switch (page.name) {
       case 'home':
-        return <HomePage professionals={professionals} />;
+        return <HomePage />;
       case 'professionals':
         return <ProfessionalsPage
           initialSpecialty={'specialty' in page ? page.specialty ?? 'all' : 'all'}
