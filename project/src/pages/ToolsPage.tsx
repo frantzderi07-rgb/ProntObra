@@ -5,13 +5,13 @@ import {
   Crown,
   ExternalLink,
   FileSpreadsheet,
-  NotebookPen,
   Plus,
   Printer,
   Sparkles,
   Trash2,
 } from 'lucide-react';
 import PageHero from '@/components/PageHero';
+import ChecklistEtapasSection from '@/components/ChecklistEtapasSection';
 
 // Remplacez par votre futur lien Kiwify / Mercado Pago / Pix :
 const PRO_CHECKOUT_URL = '';
@@ -23,13 +23,6 @@ interface QuoteItem {
   quantity: number;
   unit: string;
   unitPrice: number;
-}
-
-interface ChecklistTask {
-  id: string;
-  phase: string;
-  label: string;
-  done: boolean;
 }
 
 const TOOL_CARDS = [
@@ -135,21 +128,9 @@ export default function ToolsPage() {
     0
   );
 
-  // 3. Checklist & Diário de Obra
-  const [tasks, setTasks] = useState<ChecklistTask[]>([
-    { id: 't1', phase: 'Fundação', label: 'Conferência de gabarito, nível e ferragem', done: true },
-    { id: 't2', phase: 'Alvenaria', label: 'Prumo, esquadro e vergas nas aberturas', done: true },
-    { id: 't3', phase: 'Instalações', label: 'Teste de pressão hidráulica antes do reboco', done: false },
-    { id: 't4', phase: 'Acabamento', label: 'Impermeabilização de áreas molhadas', done: false },
-  ]);
-  const [diaryNote, setDiaryNote] = useState(
-    'Equipe completa em obra. Concretagem da viga baldrame concluída dentro do prazo.'
-  );
+  // 3. Controle Freemium / PRO (padrão false)
+  const isProUser = false;
   const [proModalOpen, setProModalOpen] = useState(false);
-
-  const toggleTask = (id: string) => {
-    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
-  };
 
   const handleProClick = () => {
     if (PRO_CHECKOUT_URL) {
@@ -453,61 +434,10 @@ export default function ToolsPage() {
           )}
 
           {activeTab === 'checklist' && (
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
-                  Checklist de Etapas
-                </span>
-                <h3 className="mt-1 text-xl font-extrabold text-slate-900">
-                  Conferência Técnica de Obra
-                </h3>
-                <div className="mt-4 space-y-2.5">
-                  {tasks.map((task) => (
-                    <label
-                      key={task.id}
-                      className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FAF7F2] px-4 py-3 transition hover:border-[#EA580C]/50"
-                    >
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="checkbox"
-                          checked={task.done}
-                          onChange={() => toggleTask(task.id)}
-                          className="h-4 w-4 accent-[#EA580C]"
-                        />
-                        <span
-                          className={`text-sm font-medium ${
-                            task.done ? 'text-slate-400 line-through' : 'text-slate-900'
-                          }`}
-                        >
-                          {task.label}
-                        </span>
-                      </div>
-                      <span className="rounded-full bg-[#F3EDE2] px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
-                        {task.phase}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-stone-200 bg-[#FAF7F2] p-5">
-                  <div className="flex items-center gap-2 text-slate-900">
-                    <NotebookPen size={18} className="text-[#EA580C]" />
-                    <h4 className="text-base font-bold">Diário de Obra</h4>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Registre ocorrências, clima, equipe presente e entregas do dia.
-                  </p>
-                  <textarea
-                    rows={5}
-                    value={diaryNote}
-                    onChange={(e) => setDiaryNote(e.target.value)}
-                    className="mt-3 w-full rounded-xl border border-stone-300 bg-[#FFFDF9] p-3 text-sm text-slate-800 focus:border-[#EA580C] focus:outline-none"
-                  />
-                </div>
-              </div>
-            </div>
+            <ChecklistEtapasSection
+              isProUser={isProUser}
+              onUpgradeClick={handleProClick}
+            />
           )}
 
           {/* Encart OneClickObra PRO prêt à recevoir le lien Pix / Kiwify / Mercado Pago */}
