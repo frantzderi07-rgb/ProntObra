@@ -34,6 +34,10 @@ export interface Profile {
   whatsapp_recommendations_enabled?: boolean;
   tax_document_private?: string;
   referral_points?: number;
+  plan?: 'FREE' | 'PLANO_ORCAMENTO_PRO';
+  subscription_status?: 'inactive' | 'pending' | 'authorized' | 'active' | 'paused' | 'cancelled';
+  mercadopago_preapproval_id?: string | null;
+  subscription_updated_at?: string | null;
 }
 
 export interface PortfolioPhoto {

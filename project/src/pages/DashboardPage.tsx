@@ -443,6 +443,11 @@ export default function DashboardPage() {
                   <BadgeCheck size={14} /> Destaque VIP
                 </span>
               )}
+              {profile.plan === 'PLANO_ORCAMENTO_PRO' && profile.subscription_status === 'active' && (
+                <span className="mt-2 ml-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-1 text-xs font-bold text-emerald-200">
+                  <BadgeCheck size={14} /> Plano Orçamento PRO
+                </span>
+              )}
             </div>
             {isProfessional && (
               <button
