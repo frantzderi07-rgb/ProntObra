@@ -36,8 +36,8 @@ interface AuthContextValue {
   profile: Profile | null;
   loading: boolean;
   passwordRecovery: boolean;
-  signUp: (email: string, password: string, userType: UserType, fullName: string, details?: SignupDetails) => Promise<{ error: string | null; requiresEmailConfirmation?: boolean }>;
-  signIn: (email: string, password: string) => Promise<{ error: string | null }>;
+  signUp: (email: string, password: string, userType: UserType, fullName: string, details?: SignupDetails) => Promise<{ error: string | null; requiresEmailConfirmation?: boolean; userId?: string }>;
+  signIn: (email: string, password: string) => Promise<{ error: string | null; userId?: string }>;
   sendPasswordReset: (email: string) => Promise<{ error: string | null }>;
   updatePassword: (password: string) => Promise<{ error: string | null }>;
   clearPasswordRecovery: () => void;
@@ -173,7 +173,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         });
         if (error) return { error: authErrorMessage(error.message) };
         if (data.user) {
-          if (!data.session) return { error: null, requiresEmailConfirmation: true };
+          if (!data.session) return { error: null, requiresEmailConfirmation: true, userId: data.user.id };
           let avatarUrl = details.avatar_url ?? null;
           if (details.avatar_file) {
             const extension = details.avatar_file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
@@ -194,7 +194,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(data.user);
           setSession(data.session);
           await fetchProfile(data.user.id);
-          return { error: null };
+          return { error: null, userId: data.user.id };
         }
         return { error: 'Não foi possível criar o usuário. Tente novamente.' };
       } catch (error) {
@@ -212,7 +212,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(result.user);
       setSession(null);
       setProfile(result.profile);
-      return { error: null };
+      return { error: null, userId: result.user.id };
     } catch (error) {
       return { error: error instanceof Error ? error.message : 'Não foi possível criar a conta.' };
     }
@@ -221,9 +221,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn: AuthContextValue['signIn'] = async (email, password) => {
     if (isSupabaseConfigured) {
       try {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) return { error: authErrorMessage(error.message) };
-        return { error: null };
+        return { error: null, userId: data.user?.id };
       } catch (error) {
         console.error('Não foi possível conectar ao serviço de autenticação:', error);
         return { error: 'Não foi possível conectar ao serviço de autenticação. Tente novamente.' };
@@ -236,7 +236,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(localUser);
       setSession(null);
       await fetchProfile(localUser.id);
-      return { error: null };
+      return { error: null, userId: localUser.id };
     } catch (error) {
       return { error: error instanceof Error ? error.message : 'Não foi possível entrar.' };
     }

@@ -1033,15 +1033,22 @@ export default function ToolsPage() {
         </div>
       </div>
 
-      {/* Modal de login antes do redirecionamento ao Mercado Pago */}
+      {/* Modal de cadastro rápido / login antes do redirecionamento ao Mercado Pago */}
       <AuthModal
         open={authModalOpen}
         onClose={() => {
           setAuthModalOpen(false);
           setPendingProCheckout(false);
         }}
-        defaultMode="signin"
+        defaultMode="signup"
         defaultUserType="professional"
+        proCheckoutFlow
+        onAuthSuccess={(userId) => {
+          if (userId) {
+            setPendingProCheckout(false);
+            redirectToMercadoPagoCheckout(userId, user?.email);
+          }
+        }}
       />
 
       {/* Modal de limite do Plano Gratuito / Upgrade OneClickObra PRO */}

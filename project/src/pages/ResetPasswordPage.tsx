@@ -44,7 +44,7 @@ export default function ResetPasswordPage() {
   return (
     <section className="flex min-h-[70vh] items-center justify-center bg-gray-50 px-4 py-12">
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-lg sm:p-8">
-        <div className="mb-6 flex justify-center"><Logo size="md" /></div>
+        <div className="mb-6 flex justify-center"><Logo size="md" variant="light" /></div>
         <h1 className="text-center font-display text-xl font-bold text-navy-900">Crie uma nova senha</h1>
         <p className="mt-2 text-center text-sm text-gray-500">Escolha uma senha segura para sua conta OneClickObra.</p>
         {!passwordRecovery && !success ? (

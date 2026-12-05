@@ -122,9 +122,9 @@ export function Logo({
       {showWordmark && (
         <div className="flex flex-col leading-none">
           <div className={`${dims.title} font-extrabold tracking-tight`}>
-            <span className={isDark ? 'text-white' : 'text-slate-900'}>One</span>
+            <span className={isDark ? 'text-white' : 'text-[#1E293B]'}>One</span>
             <span className="text-[#F97316]">Click</span>
-            <span className={isDark ? 'text-white' : 'text-slate-900'}>Obra</span>
+            <span className={isDark ? 'text-white' : 'text-[#1E293B]'}>Obra</span>
           </div>
           {showSlogan && (
             <span
